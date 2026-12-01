@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Taller Hexágono · Mecánica general en San Vicente, Córdoba</title>
+<meta name="description" content="Taller mecánico en San Vicente, Córdoba: service, frenos, tren delantero, alineación y diagnóstico con escáner. Precios a la vista y turnos por WhatsApp. Te mandamos fotos antes de cambiar algo.">
+<meta name="theme-color" content="#1b1d21">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 7v14l-12 7-12-7V9z' fill='%23c81d25'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f4f3f0'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Taller Hexágono · Mecánica en San Vicente">
+<meta property="og:description" content="Service, frenos y tren delantero con precios a la vista. Pedí turno por WhatsApp.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400;75..125,600;75..125,800;75..125,900&display=swap" rel="stylesheet">
+<style>
+/* Identidad · Taller Hexágono (mecánica general, San Vicente)
+   Personalidad: robusta, honesta y directa · gente que necesita el auto andando y desconfía de los talleres; desde el celular, a veces con el auto parado
+   Marca: grafito #1b1d21 · detalle #c81d25 (rojo señal) · base clara, gris concreto
+   Letra: Archivo (una sola familia: ancha y pesada en títulos, normal en texto)
+   Firma: la tuerca hexagonal, en el logo, los íconos, los números de los pasos y los precios
+   Tono: de vos, sin vueltas ni palabras de mecánico; precios y garantía por escrito */
+:root{
+  --bg:#f4f3f0; --surface:#e8e6e1; --fg:#1b1d21; --muted:#5c5f66; --line:#d3d0c8;
+  --accent:#c81d25; --accent-fg:#ffffff; --accent-text:#a8161d;
+  --ink:#1b1d21; --ink-fg:#f4f3f0; --ink-muted:#a7aab2;
+  --steel:#8a9099; --ok:#1f7a3d;
+  --font:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --gutter:clamp(16px,4vw,40px);
+  --wrap:1180px;
+  --hex:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141518; --surface:#1e2024; --fg:#ecebe7; --muted:#a3a6ad; --line:#30333a;
+  --accent:#ff4d55; --accent-fg:#1a0204; --accent-text:#ff7a80;
+  --ink:#0b0c0e; --ok:#6fd391;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141518; --surface:#1e2024; --fg:#ecebe7; --muted:#a3a6ad; --line:#30333a;
+  --accent:#ff4d55; --accent-fg:#1a0204; --accent-text:#ff7a80;
+  --ink:#0b0c0e; --ok:#6fd391;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p,figure,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+img,svg{display:block;max-width:100%}
+a{color:var(--accent-text)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--fg);color:var(--bg);padding:10px 14px}
+.skip:focus{left:8px}
+
+/* Motor de desplazamiento · núcleo. Los estilos de cada efecto se suman aparte (references/efectos.md). */
+.fx-pin{--p:0;--pe:0;position:relative;height:var(--len,250vh)}
+.fx-stick{position:sticky;top:var(--fx-top,0px);height:calc(100vh - var(--fx-top,0px));height:calc(100svh - var(--fx-top,0px));overflow:hidden}
+.fx-track{display:flex;width:max-content;transform:translateX(var(--x,0px));will-change:transform}
+.fx-stack>*{position:sticky;top:calc(var(--fx-stack-top,14vh) + var(--i,0) * 22px);transform-origin:50% 0;transform:scale(calc(1 - var(--c,0) * .08));filter:brightness(calc(1 - var(--c,0) * .4))}
+.fx-ready .fx-in{opacity:0;transform:translateY(40px);transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.fx-ready .fx-in.is-in{opacity:1;transform:none}
+[data-words] .w{opacity:clamp(.14,calc((var(--p,1) * 1.25 * var(--n) - var(--i)) / 3),1)}
+canvas[data-frames]{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){
+  .fx-pin{height:auto!important}
+  .fx-stick{position:relative;top:auto;height:auto;min-height:100svh}
+  .fx-track{transform:none;width:auto;overflow-x:auto}
+  .fx-stack>*{position:relative;top:auto}
+  .fx-ready .fx-in{opacity:1;transform:none;transition:none}
+}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:4px;border:0;
+  background:var(--accent);color:var(--accent-fg);font:800 16.5px/1 var(--font);font-stretch:110%;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-dark{background:var(--fg);color:var(--bg)}
+.btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+
+/* Barra */
+.bar{position:sticky;top:0;z-index:30;background:var(--ink);color:var(--ink-fg)}
+.bar .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:900 20px/1 var(--font);font-stretch:120%;text-transform:uppercase;letter-spacing:.01em}
+.brand svg{width:32px;height:32px}
+.bar nav{display:flex;align-items:center;gap:2px}
+.bar nav a:not(.btn){color:inherit;text-decoration:none;font-weight:600;font-size:15.5px;padding:8px 12px}
+.bar nav a:not(.btn):hover{color:#ff7a80}
+.bar nav .btn{min-height:42px;padding:0 16px;font-size:14px;margin-left:6px}
+@media (max-width:760px){.bar nav a:not(.btn){display:none}}
+
+/* Portada */
+.hero{position:relative;overflow:clip;background:var(--ink);color:var(--ink-fg);padding:clamp(56px,10vh,110px) 0 clamp(64px,11vh,120px)}
+.hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font:900 clamp(40px,6.8vw,92px)/.92 var(--font);font-stretch:118%;text-transform:uppercase;letter-spacing:-.02em}
+.hero h1 span{color:#ff4d55}
+.hero-sub{margin-top:22px;max-width:44ch;color:var(--ink-muted);font-size:clamp(18px,1.6vw,20px)}
+.hero-acts{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+.promise{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.promise li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1.5px solid color-mix(in srgb,var(--ink-fg) 25%,transparent);font-weight:600;font-size:15px}
+.promise li::before{content:"";width:12px;height:12px;background:#ff4d55;clip-path:var(--hex)}
+.nut{justify-self:center;width:min(380px,70vw);aspect-ratio:1;position:relative}
+.nut svg{width:100%;height:100%;transform:rotate(calc(var(--v,.5) * 120deg));transition:transform .1s linear}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.nut{width:min(220px,52vw);order:-1;justify-self:start}}
+
+/* Secciones */
+.sec{padding:clamp(64px,11vh,120px) 0}
+.sec-head{display:grid;gap:12px;margin-bottom:clamp(28px,5vh,48px);max-width:52ch}
+h2.big{font:900 clamp(32px,4.6vw,58px)/.98 var(--font);font-stretch:115%;text-transform:uppercase;letter-spacing:-.01em}
+.sec-head p{color:var(--muted)}
+
+/* Servicios con precio */
+.svc-list{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px);border-top:3px solid var(--fg)}
+.svc{display:grid;grid-template-columns:56px 1fr auto;gap:4px 16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.hexi{grid-row:span 2;width:56px;height:52px;background:var(--fg);color:var(--bg);clip-path:var(--hex);display:grid;place-items:center}
+.hexi svg{width:24px;height:24px}
+.svc h3{font:800 19px/1.2 var(--font)}
+.svc p{grid-column:2;color:var(--muted);font-size:15.5px;line-height:1.45}
+.svc .pr{grid-row:1/span 2;grid-column:3;text-align:right;font:900 22px/1 var(--font);font-stretch:110%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.svc .pr small{display:block;font:500 13px var(--font);color:var(--muted);margin-bottom:4px}
+.svc-note{margin-top:22px;color:var(--muted);font-size:15.5px}
+@media (max-width:860px){.svc-list{grid-template-columns:1fr}}
+@media (max-width:420px){.svc{grid-template-columns:44px 1fr auto;gap:2px 12px}.hexi{width:44px;height:40px}.hexi svg{width:20px;height:20px}.svc .pr{font-size:19px}}
+
+/* Cómo trabajamos */
+.how{background:var(--surface)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;gap:10px;align-content:start;padding:24px 20px;background:var(--bg)}
+.steps li::before{content:counter(s);width:52px;height:48px;display:grid;place-items:center;background:var(--accent);color:var(--accent-fg);clip-path:var(--hex);font:900 22px var(--font)}
+.steps h3{font:800 19px/1.25 var(--font)}
+.steps p{color:var(--muted);font-size:16px;line-height:1.5}
+@media (max-width:960px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* Turnos */
+.book{background:var(--ink);color:var(--ink-fg)}
+.book .sec-head p{color:var(--ink-muted)}
+.book-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:start}
+.book-grid>*{min-width:0}
+.panel{grid-template-columns:minmax(0,1fr)}
+.panel{background:var(--bg);color:var(--fg);padding:clamp(20px,3vw,32px);display:grid;gap:18px}
+.lbl{font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;width:74px;padding:10px 0;border:2px solid var(--line);background:var(--bg);color:var(--fg);font:600 14px/1.2 var(--font);cursor:pointer;text-align:center}
+.days button b{display:block;font:900 24px/1.1 var(--font)}
+.days button[aria-pressed="true"]{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.slots button{min-height:48px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font:800 17px var(--font);font-variant-numeric:tabular-nums;cursor:pointer}
+.slots button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-fg)}
+.slots button:disabled{color:var(--muted);text-decoration:line-through;cursor:not-allowed;opacity:.6}
+.field{display:grid;gap:6px}
+.field label{font-weight:700;font-size:15.5px}
+.field label small{font-weight:400;color:var(--muted)}
+input,select{width:100%;min-height:52px;padding:0 14px;border-radius:4px;border:2px solid var(--line);background:var(--bg);color:var(--fg);font:400 17px var(--font)}
+input:focus,select:focus{outline:none;border-color:var(--fg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.summary{padding:14px 16px;background:var(--surface);font-weight:600;font-size:16px}
+.panel .btn{width:100%}
+.panel .note{color:var(--muted);font-size:14.5px;text-align:center}
+.warranty{display:grid;gap:14px;margin-top:8px}
+.warranty li{display:grid;grid-template-columns:30px 1fr;gap:12px}
+.warranty li::before{content:"";width:22px;height:20px;margin-top:4px;background:#ff4d55;clip-path:var(--hex)}
+.warranty b{display:block}
+.warranty span{color:var(--ink-muted);font-size:16px}
+@media (max-width:900px){.book-grid{grid-template-columns:1fr}}
+@media (max-width:420px){.two{grid-template-columns:1fr}}
+@media (max-width:520px){.hero-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero-acts .btn{padding:0 12px;font-size:15px}.panel .btn{font-size:14px;font-stretch:100%;padding:8px 14px;gap:8px;letter-spacing:0;line-height:1.15;text-align:center}}
+
+/* Preguntas */
+.faq{display:grid;max-width:840px;border-top:3px solid var(--fg)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:20px 0;font:800 18px/1.3 var(--font)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:36px;height:32px;display:grid;place-items:center;background:var(--fg);color:var(--bg);clip-path:var(--hex);font:900 20px var(--font);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;color:var(--muted);max-width:64ch}
+
+/* Pie */
+.foot{background:var(--ink);color:var(--ink-fg);padding:48px 0 40px;border-top:6px solid var(--accent)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+.foot p,.foot li{color:var(--ink-muted);font-size:16px}
+.foot a{color:var(--ink-fg)}
+.foot ul{display:grid;gap:6px}
+
+/* WhatsApp flotante */
+.wa-float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;
+  display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border-radius:999px;
+  background:#25d366;color:#06301a;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.35)}
+.wa-float svg{width:26px;height:26px}
+.wa-float:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+@media (max-width:600px){.wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.wa-float{padding:0 13px}}
+</style>
+</head>
+<body>
+<div id="demo-aviso" role="note" style="all:initial;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding:10px 16px;background:#141414;color:#fff;font:500 14px/1.4 -apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;position:relative;z-index:2147483000">
+  <span>Proyecto de práctica de Alejo Slek: el negocio y sus datos son ficticios.</span>
+  <a href="../../" style="color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px">← Volver</a>
+</div>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Taller Hexágono, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="#c81d25"/><circle cx="16" cy="16" r="5" fill="#1b1d21"/></svg>Hexágono</a>
+    <nav aria-label="Secciones">
+      <a href="#servicios">Servicios y precios</a>
+      <a href="#como">Cómo trabajamos</a>
+      <a class="btn" href="#turnos">Pedir turno</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="hero fx-view" aria-labelledby="titulo">
+    <div class="wrap hero-grid">
+      <div class="fx-in">
+        <h1 id="titulo">Tu auto, <span>sin vueltas</span> y sin sorpresas.</h1>
+        <p class="hero-sub">Taller de mecánica general en San Vicente, Córdoba. Precios a la vista, fotos de lo que encontramos y garantía por escrito.</p>
+        <div class="hero-acts">
+          <a class="btn" href="#turnos">Elegí tu turno</a>
+          <a class="btn btn-line" href="#servicios">Ver precios</a>
+        </div>
+        <ul class="promise"><li>Presupuesto antes de tocar nada</li><li>Garantía de 6 meses</li></ul>
+      </div>
+      <div class="nut" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><defs><linearGradient id="acero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfd3d9"/><stop offset=".5" stop-color="#8a9099"/><stop offset="1" stop-color="#5a6069"/></linearGradient></defs>
+          <path d="M100 8l80 46v92l-80 46-80-46V54z" fill="url(#acero)"/><path d="M100 26l64 37v74l-64 37-64-37V63z" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/>
+          <circle cx="100" cy="100" r="42" fill="#1b1d21"/><circle cx="100" cy="100" r="42" fill="none" stroke="#5a6069" stroke-width="6" stroke-dasharray="6 7"/>
+          <path d="M40 60 L72 42" stroke="#fff" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="servicios" aria-labelledby="t-serv">
+    <div class="wrap">
+      <div class="sec-head fx-in">
+        <h2 class="big" id="t-serv">Servicios y precios</h2>
+        <p>Mano de obra con precio fijo. Los repuestos se cotizan aparte, según tu auto, y te los mostramos antes.</p>
+      </div>
+      <ul class="svc-list fx-in">
+        <li class="svc"><span class="hexi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><h3>Cambio de aceite y filtros</h3><p>Aceite, filtro de aceite, aire y habitáculo. Revisamos niveles.</p><span class="pr"><small>Mano de obra</small>$25.000</span></li>
+        <li class="svc"><span class="hexi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span><h3>Service completo</h3><p>Aceite, filtros, bujías y control de 30 puntos con informe.</p><span class="pr"><small>Mano de obra</small>$60.000</span></li>
+        <li class="svc"><span class="hexi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span><h3>Frenos</h3><p>Cambio de pastillas delanteras y revisión de discos y líquido.</p><span class="pr"><small>Mano de obra</small>$40.000</span></li>
+        <li class="svc"><span class="hexi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 14V7h12v7M12 7V4"/></svg></span><h3>Tren delantero</h3><p>Revisión de rótulas, extremos, bujes y amortiguadores.</p><span class="pr"><small>Revisión</small>$20.000</span></li>
+        <li class="svc"><span class="hexi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="8"/></svg></span><h3>Alineación y balanceo</h3><p>Las cuatro ruedas, con máquina computarizada.</p><span class="pr"><small>Total</small>$35.000</span></li>
+        <li class="svc"><span class="hexi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M7 21h10M12 17v4M7 11l2-2 3 3 5-4"/></svg></span><h3>Diagnóstico con escáner</h3><p>Si se prendió una luz en el tablero. Si hacés el arreglo acá, no lo cobramos.</p><span class="pr"><small>Total</small>$25.000</span></li>
+      </ul>
+      <p class="svc-note fx-in">Precios de octubre de 2026 para autos y utilitarios livianos. Efectivo, débito, crédito o transferencia.</p>
+    </div>
+  </section>
+
+  <section class="sec how" id="como" aria-labelledby="t-como">
+    <div class="wrap">
+      <div class="sec-head fx-in">
+        <h2 class="big" id="t-como">Cómo trabajamos</h2>
+        <p>Para que no tengas que confiar a ciegas.</p>
+      </div>
+      <ol class="steps">
+        <li class="fx-in"><h3>Lo revisamos</h3><p>Dejás el auto a la mañana y lo revisamos el mismo día.</p></li>
+        <li class="fx-in" style="--d:.06s"><h3>Te mandamos fotos</h3><p>Por WhatsApp, con lo que encontramos y qué hace falta cambiar.</p></li>
+        <li class="fx-in" style="--d:.12s"><h3>Vos decidís</h3><p>Con el presupuesto por escrito. Sin tu "dale", no tocamos nada.</p></li>
+        <li class="fx-in" style="--d:.18s"><h3>Te lo devolvemos</h3><p>Con los repuestos viejos, por si los querés ver, y la garantía.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec book" id="turnos" aria-labelledby="t-turno">
+    <div class="wrap book-grid">
+      <div>
+        <div class="sec-head fx-in">
+          <h2 class="big" id="t-turno">Elegí tu turno</h2>
+          <p>Elegí el día, la hora y qué necesitás. Se abre WhatsApp con todo escrito y te confirmamos en el momento.</p>
+        </div>
+        <ul class="warranty fx-in">
+          <li><span><b>Garantía de 6 meses</b><span>En la mano de obra, por escrito.</span></span></li>
+          <li><span><b>Lunes a viernes de 8 a 17</b><span>Sábados de 8 a 12.</span></span></li>
+          <li><span><b>San Vicente, Córdoba</b><span>Te mandamos la ubicación al confirmar el turno.</span></span></li>
+        </ul>
+      </div>
+      <form class="panel fx-in" data-wa="" novalidate>
+        <div><p class="lbl" id="l-dia">Día</p><div class="days" role="group" aria-labelledby="l-dia"></div></div>
+        <div><p class="lbl" id="l-hora">Hora</p><div class="slots" role="group" aria-labelledby="l-hora"></div></div>
+        <div class="field"><label for="f-serv">Qué necesitás</label>
+          <select id="f-serv" name="servicio"><option>Cambio de aceite y filtros</option><option>Service completo</option><option>Frenos</option><option>Tren delantero</option><option>Alineación y balanceo</option><option>Diagnóstico con escáner</option><option>Otro (lo cuento por chat)</option></select></div>
+        <div class="two">
+          <div class="field"><label for="f-auto">Marca y modelo</label><input id="f-auto" name="auto" type="text" autocomplete="off" placeholder="Ej.: Fiat Cronos"></div>
+          <div class="field"><label for="f-anio">Año <small>(opcional)</small></label><input id="f-anio" name="anio" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+        </div>
+        <p class="summary" id="resumen" aria-live="polite">Elegí un día y una hora.</p>
+        <button class="btn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Pedir turno por WhatsApp</button>
+        <p class="note">No guardamos nada. Los horarios tachados ya están tomados.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t-faq">
+    <div class="wrap">
+      <div class="sec-head fx-in"><h2 class="big" id="t-faq">Dudas frecuentes</h2></div>
+      <div class="faq">
+        <details><summary>¿Puedo llevar mis propios repuestos?</summary><p>Sí. En ese caso la garantía cubre la mano de obra, pero no la pieza.</p></details>
+        <details><summary>¿Cuánto tarda un service?</summary><p>Si lo dejás a la mañana, en general te lo llevás a la tarde. Si hace falta un repuesto que no tenemos, te avisamos antes.</p></details>
+        <details><summary>¿Trabajan con autos a GNC o diésel?</summary><p>Hacemos mecánica general en nafteros, diésel y autos con GNC. La instalación y la oblea del GNC no las hacemos.</p></details>
+        <details><summary>Se me prendió una luz en el tablero, ¿qué hago?</summary><p>Si es roja (temperatura, aceite o frenos), pará el auto y escribinos. Si es amarilla, podés venir manejando con cuidado para el diagnóstico.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div style="display:grid;gap:10px;max-width:34ch">
+      <a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="#c81d25"/><circle cx="16" cy="16" r="5" fill="#0b0c0e"/></svg>Taller Hexágono</a>
+      <p>Mecánica general en San Vicente, Córdoba.</p>
+    </div>
+    <ul>
+      <li>WhatsApp: <a href="#demo" data-demo="WhatsApp" target="_blank" rel="noopener">351 000-0000</a></li>
+      <li>Instagram: <a href="#demo" data-demo="Instagram" target="_blank" rel="noopener">@cuenta.de.ejemplo</a></li>
+      <li>Lunes a viernes de 8 a 17, sábados de 8 a 12</li>
+    </ul>
+  </div>
+</footer>
+
+<a class="wa-float" href="#demo" data-demo="WhatsApp" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script>
+/* Motor de desplazamiento · sin librerías.
+   Lee clases y atributos data-* de la página; las animaciones las hace el CSS con
+   la variable --p (de 0 a 1), que este motor actualiza mientras se baja.
+   Uso normal: scripts/incrustar.py lo pega al final del <body>.
+   En React/Vue/Next: cargarlo con <script src="motor.js" data-manual> y llamar
+   window.Desplazamiento.init() al montar la página; init() devuelve la función para desmontar. */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const smooth = t => t * t * (3 - 2 * t);
+  const decimals = s => ((s || '').split('.')[1] || '').length;
+
+  function init(root = document) {
+    const $$ = s => [...root.querySelectorAll(s)];
+    const lang = document.documentElement.lang || 'es';
+    const pins = $$('.fx-pin');
+    const tracks = pins.filter(s => s.querySelector('.fx-track'));
+    const views = $$('.fx-view');
+    const stacks = $$('.fx-stack');
+    document.documentElement.classList.add('fx-ready');
+
+    // Texto que se enciende: cada palabra en un <span class="w"> con su índice.
+    $$('[data-words]').forEach(el => {
+      if (el.querySelector('.w')) return;
+      const ws = el.textContent.trim().split(/\s+/);
+      el.textContent = '';
+      ws.forEach((w, i) => {
+        const s = document.createElement('span');
+        s.className = 'w';
+        s.style.setProperty('--i', i);
+        s.textContent = w;
+        el.append(s, ' ');
+      });
+      el.style.setProperty('--n', ws.length);
+    });
+
+    stacks.forEach(list => [...list.children].forEach((c, i) => c.style.setProperty('--i', i)));
+
+    // Secuencia de fotos en un <canvas data-frames>.
+    const seqs = $$('canvas[data-frames]').map(cv => {
+      const n = +cv.dataset.frames, pad = +(cv.dataset.pad || 0), start = +(cv.dataset.start || 0);
+      const s = { cv, n, sec: cv.closest('.fx-pin'), a: +(cv.dataset.a || 0), b: +(cv.dataset.b || 1), cover: cv.dataset.fit === 'cover', last: -1 };
+      s.imgs = Array.from({ length: n }, (_, i) => {
+        const im = new Image();
+        im.onload = () => { s.last = -1; draw(s); };
+        im.src = cv.dataset.src.replace('{i}', String(i + start).padStart(pad, '0'));
+        return im;
+      });
+      return s;
+    });
+
+    function draw(s) {
+      const cv = s.cv, dpr = Math.min(2, devicePixelRatio || 1);
+      const W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
+      if (!W || !H) return;
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; s.last = -1; }
+      const p = s.sec ? s.sec._p || 0 : 0;
+      const want = Math.round(clamp((p - s.a) / Math.max(1e-6, s.b - s.a), 0, 1) * (s.n - 1));
+      let i = -1;
+      for (let d = 0; d < s.n && i < 0; d++) {
+        if (want - d >= 0 && s.imgs[want - d].naturalWidth) i = want - d;
+        else if (want + d < s.n && s.imgs[want + d].naturalWidth) i = want + d;
+      }
+      if (i < 0 || i === s.last) return;
+      s.last = i;
+      const im = s.imgs[i], ctx = cv.getContext('2d');
+      const r = (s.cover ? Math.max : Math.min)(W / im.naturalWidth, H / im.naturalHeight);
+      const w = im.naturalWidth * r, h = im.naturalHeight * r;
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+    }
+
+    // Galería de costado: la sección mide lo que tiene que correr la pista.
+    function size() {
+      tracks.forEach(sec => {
+        const tr = sec.querySelector('.fx-track'), st = sec.querySelector('.fx-stick') || sec;
+        sec._dist = reduce ? 0 : Math.max(0, Math.max(tr.offsetWidth, tr.scrollWidth) - st.clientWidth);
+        if (!reduce) sec.style.height = `calc(100svh + ${sec._dist}px)`;
+        sec._p = undefined;
+      });
+    }
+
+    function update() {
+      const vh = innerHeight;
+      pins.forEach(sec => {
+        const r = sec.getBoundingClientRect();
+        const p = reduce ? +(sec.dataset.rest || 1) : clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+        if (sec._p === p) return;
+        sec._p = p;
+        sec.style.setProperty('--p', p.toFixed(4));
+        sec.style.setProperty('--pe', smooth(p).toFixed(4));
+        if (sec._dist) sec.style.setProperty('--x', `${(-p * sec._dist).toFixed(1)}px`);
+      });
+      views.forEach(el => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--v', (reduce ? 0.5 : clamp((vh - r.top) / (vh + r.height), 0, 1)).toFixed(4));
+      });
+      stacks.forEach(list => {
+        const cards = [...list.children];
+        cards.forEach((c, i) => {
+          const next = cards[i + 1];
+          let v = 0;
+          if (next && !reduce) {
+            const top = c.getBoundingClientRect().top, h = c.offsetHeight;
+            v = clamp((top + h - next.getBoundingClientRect().top) / Math.max(1, h - 22), 0, 1);
+          }
+          c.style.setProperty('--c', v.toFixed(3));
+        });
+      });
+      seqs.forEach(draw);
+    }
+
+    // Aparición al entrar y números que cuentan.
+    const fmt = (v, d) => v.toLocaleString(lang, { minimumFractionDigits: d, maximumFractionDigits: d });
+    function count(el) {
+      const to = parseFloat(el.dataset.count), d = decimals(el.dataset.count);
+      if (reduce) { el.textContent = fmt(to, d); return; }
+      const t0 = performance.now(), D = +(el.dataset.ms || 1400);
+      const f = now => {
+        const t = clamp((now - t0) / D, 0, 1);
+        el.textContent = fmt(to * (1 - Math.pow(1 - t, 3)), d);
+        if (t < 1) requestAnimationFrame(f);
+      };
+      requestAnimationFrame(f);
+    }
+    if (!reduce) $$('[data-count]').forEach(el => (el.textContent = fmt(0, decimals(el.dataset.count))));
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      el.classList.add('is-in');
+      (el.matches('[data-count]') ? [el] : [...el.querySelectorAll('[data-count]')]).forEach(count);
+      io.unobserve(el);
+    }), { rootMargin: '0px 0px -12% 0px' });
+    $$('.fx-in, [data-count]').filter(el => el.matches('.fx-in') || !el.closest('.fx-in')).forEach(el => io.observe(el));
+
+    let queued = false;
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; update(); });
+    };
+    const onResize = () => { size(); seqs.forEach(s => (s.last = -1)); onScroll(); };
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    addEventListener('resize', onResize);
+    const ro = new ResizeObserver(onResize);
+    tracks.forEach(sec => ro.observe(sec.querySelector('.fx-track')));
+    if (document.fonts) document.fonts.ready.then(onResize);
+    size();
+    update();
+    return () => {
+      document.removeEventListener('scroll', onScroll, { capture: true });
+      removeEventListener('resize', onResize);
+      ro.disconnect();
+      io.disconnect();
+    };
+  }
+
+  window.Desplazamiento = { init };
+  const me = document.currentScript;
+  if (!(me && me.hasAttribute('data-manual'))) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init(), { once: true });
+    else init();
+  }
+})();
+</script>
+<script>
+/* Turnos: próximos 6 días hábiles (hora de Córdoba). Los "tomados" son de ejemplo; en una web real salen de una agenda. */
+(() => {
+  const f = document.querySelector('form[data-wa]'), daysBox = f.querySelector('.days'), slotsBox = f.querySelector('.slots'), res = document.getElementById('resumen');
+  const DIA = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'], DIAL = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  const HS = ['08:30','10:00','11:30','14:00','15:30'], HSAB = ['08:30','10:00'];
+  const hoy = new Date(new Date().toLocaleString('en-US', {timeZone: 'America/Argentina/Cordoba'}));
+  const dias = [];
+  for (let k = 1; dias.length < 6; k++) { const d = new Date(hoy); d.setDate(hoy.getDate() + k); if (d.getDay() !== 0) dias.push(d); }
+  let di = 0, hi = null;
+  const ocupado = (d, h) => (d.getDate() * 7 + h.charCodeAt(1) * 3 + +h.slice(3)) % 4 === 0;
+  const resumen = () => {
+    const d = dias[di];
+    res.textContent = hi === null ? 'Elegí una hora.' : `Turno: ${DIAL[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1} a las ${hi}.`;
+  };
+  const drawSlots = () => {
+    const d = dias[di], hs = d.getDay() === 6 ? HSAB : HS;
+    slotsBox.innerHTML = hs.map(h => `<button type="button" aria-pressed="${h === hi}" ${ocupado(d, h) ? 'disabled aria-label="' + h + ', ocupado"' : ''}>${h}</button>`).join('');
+    resumen();
+  };
+  dias.forEach((d, k) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-pressed', k === 0);
+    b.innerHTML = `${DIA[d.getDay()]}<b>${d.getDate()}</b>`;
+    b.setAttribute('aria-label', `${DIAL[d.getDay()]} ${d.getDate()}`);
+    b.addEventListener('click', () => { di = k; hi = null; daysBox.querySelectorAll('button').forEach((x, j) => x.setAttribute('aria-pressed', j === k)); drawSlots(); });
+    daysBox.appendChild(b);
+  });
+  slotsBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; hi = b.textContent; drawSlots(); });
+  drawSlots();
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (hi === null) { res.textContent = 'Te falta elegir la hora.'; return; }
+    if (!f.dataset.wa) return;
+    const d = dias[di], auto = [f.auto.value.trim(), f.anio.value.trim()].filter(Boolean).join(' ');
+    const msg = `Hola, quiero un turno el ${DIAL[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1} a las ${hi} para: ${f.servicio.value.toLowerCase()}${auto ? '. Auto: ' + auto : ''}.`;
+    window.open(`https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  });
+})();
+</script>
+
+<div id="demo-toast" role="status" aria-live="polite" style="all:initial;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(92vw,420px);padding:12px 16px;border-radius:12px;background:#141414;color:#fff;font:500 15px/1.4 -apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s;z-index:2147483001"></div>
+<script>
+/* Demo: los botones de contacto muestran un aviso en vez de llevar a datos que pueden ser de alguien real. */
+(() => {
+  const toast = document.getElementById('demo-toast');
+  let t;
+  const show = que => {
+    toast.textContent = 'Es una demo: en la web real, este botón abre ' + que + '.';
+    toast.style.opacity = '1';
+    clearTimeout(t);
+    t = setTimeout(() => (toast.style.opacity = '0'), 2600);
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-demo]');
+    if (a) { e.preventDefault(); e.stopImmediatePropagation(); show(a.dataset.demo); }
+  }, true);
+  document.addEventListener('submit', e => {
+    e.preventDefault(); e.stopImmediatePropagation(); show('WhatsApp con el mensaje armado');
+  }, true);
+})();
+</script>
+</body>
+</html>
