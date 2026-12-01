@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Tabaquillo Azul · Cabañas en Villa Yacanto, Calamuchita</title>
+<meta name="description" content="Tres cabañas de piedra y madera al pie del Champaquí, en Villa Yacanto (Córdoba). Para 2, 4 o 6 personas, con salamandra y parrilla. Consultá disponibilidad por WhatsApp.">
+<meta name="theme-color" content="#2f5d46">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d46'/%3E%3Cpath d='M4 24l8-10 5 6 4-4 7 8z' fill='%23eef3f0'/%3E%3Ccircle cx='22' cy='9' r='3' fill='%237fb0e0'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Tabaquillo Azul · Cabañas al pie del Champaquí">
+<meta property="og:description" content="Tres cabañas para 2, 4 o 6 personas en Villa Yacanto, Córdoba. Consultá disponibilidad por WhatsApp.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Identidad · Tabaquillo Azul (cabañas, Villa Yacanto)
+   Personalidad: serena, cálida y de montaña · parejas y familias de Córdoba, Rosario y Buenos Aires que planean una escapada desde el celular
+   Marca: #2f5d46 (verde del bosque de tabaquillos) · acento #3a6ea5 (el azul del cielo serrano, y del nombre) · base clara, con modo oscuro de noche estrellada
+   Letra: Young Serif (títulos) + Instrument Sans (texto)
+   Firma: la línea de las sierras (el perfil del Champaquí) que se repite como borde de sección
+   Tono: de vos, tranquilo, concreto: precios, noches mínimas y cómo llegar sin vueltas */
+:root{
+  --bg:#f8fbf9; --surface:#ecf2ee; --fg:#1b211d; --muted:#646f69; --line:#d4dbd7;
+  --accent:#3a6ea5; --accent-fg:#ffffff; --accent-text:#3a6ea5;
+  --ink:#0b1a12; --ink-fg:#eef3f0; --ink-muted:#8d9a92;
+  --brand-100:#d1f1df; --brand-200:#bbdeca; --brand-300:#9fc5b0; --brand-400:#80aa93; --brand-500:#618f76;
+  --brand-600:#4c7760; --brand-700:#395f4b; --brand-800:#274837; --brand-900:#163224;
+  /* Paisaje */
+  --sky-top:#9cc3e6; --sky-low:#e6f0ee; --sun:#fff4d6; --m-far:#a9c2c9; --m-mid:#6f9483; --m-near:#395f4b; --m-front:#20402f;
+  --font:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-display:"Young Serif",Georgia,"Times New Roman",serif;
+  --gutter:clamp(16px,4vw,40px);
+  --wrap:1180px;
+  --radius:22px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c110e; --surface:#151b18; --fg:#dae0dc; --muted:#8b958f; --line:#2b322e;
+  --accent:#558ac3; --accent-fg:#0a1220; --accent-text:#7fb0e0;
+  --sky-top:#081322; --sky-low:#1d3442; --sun:#e9eef5; --m-far:#2a4152; --m-near:#1a3327; --m-mid:#22402f; --m-front:#0f2018;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c110e; --surface:#151b18; --fg:#dae0dc; --muted:#8b958f; --line:#2b322e;
+  --accent:#558ac3; --accent-fg:#0a1220; --accent-text:#7fb0e0;
+  --sky-top:#081322; --sky-low:#1d3442; --sun:#e9eef5; --m-far:#2a4152; --m-near:#1a3327; --m-mid:#22402f; --m-front:#0f2018;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;--fx-top:0px;padding-bottom:84px}
+h1,h2,h3,p,figure,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+img,svg{display:block;max-width:100%}
+a{color:var(--accent-text)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.on-ink{background:var(--ink);color:var(--ink-fg)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--fg);color:var(--bg);padding:10px 14px;border-radius:10px}
+.skip:focus{left:8px}
+
+/* Motor de desplazamiento · núcleo. Los estilos de cada efecto se suman aparte (references/efectos.md). */
+.fx-pin{--p:0;--pe:0;position:relative;height:var(--len,250vh)}
+.fx-stick{position:sticky;top:var(--fx-top,0px);height:calc(100vh - var(--fx-top,0px));height:calc(100svh - var(--fx-top,0px));overflow:hidden}
+.fx-track{display:flex;width:max-content;transform:translateX(var(--x,0px));will-change:transform}
+.fx-stack>*{position:sticky;top:calc(var(--fx-stack-top,14vh) + var(--i,0) * 22px);transform-origin:50% 0;transform:scale(calc(1 - var(--c,0) * .08));filter:brightness(calc(1 - var(--c,0) * .4))}
+.fx-ready .fx-in{opacity:0;transform:translateY(40px);transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.fx-ready .fx-in.is-in{opacity:1;transform:none}
+[data-words] .w{opacity:clamp(.14,calc((var(--p,1) * 1.25 * var(--n) - var(--i)) / 3),1)}
+canvas[data-frames]{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){
+  .fx-pin{height:auto!important}
+  .fx-stick{position:relative;top:auto;height:auto;min-height:100svh}
+  .fx-track{transform:none;width:auto;overflow-x:auto}
+  .fx-stack>*{position:relative;top:auto}
+  .fx-ready .fx-in{opacity:1;transform:none;transition:none}
+}
+
+/* ── Botones ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:0;
+  background:var(--accent);color:var(--accent-fg);font:600 17px/1 var(--font);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--accent)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 2px var(--line)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 2px var(--fg)}
+
+/* ── Barra de arriba ── */
+/* En el flujo y subida sobre la portada: si algo aparece arriba (un cartel), la barra baja con la página */
+.bar{position:relative;z-index:20;height:82px;margin-bottom:-82px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--gutter)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-family:var(--font-display);font-size:21px;line-height:1}
+.brand svg{width:34px;height:34px}
+.bar nav{display:flex;gap:6px}
+.bar nav a{color:var(--fg);text-decoration:none;font-weight:600;font-size:16px;padding:10px 14px;border-radius:999px}
+.bar nav a:hover{background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.bar nav .nav-cta{background:var(--fg);color:var(--bg)}
+@media (max-width:760px){.bar nav a:not(.nav-cta){display:none}}
+
+/* ── Portada: paisaje en capas (efecto 11) ── */
+.hero{position:relative;min-height:100svh;display:grid;overflow:clip;background:linear-gradient(var(--sky-top),var(--sky-low) 70%)}
+.hero .layer{grid-area:1/1;transform:translateY(calc((var(--v,.5) - .5) * var(--depth,0) * 1vh));will-change:transform}
+.hero .layer svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;min-width:900px;left:50%;translate:-50% 0}
+.sun{position:absolute;right:16%;top:22%;width:clamp(90px,13vw,170px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,var(--sun) 52%,color-mix(in srgb,var(--sun) 0%,transparent) 70%)}
+.hero-copy{grid-area:1/1;position:relative;z-index:2;align-self:start;padding:clamp(120px,20vh,190px) var(--gutter) 0;max-width:var(--wrap);width:100%;margin:0 auto}
+.hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(44px,8.4vw,112px);line-height:.98;letter-spacing:-.035em;max-width:11ch;color:var(--fg)}
+.hero-sub{margin-top:22px;max-width:34ch;font-size:clamp(18px,1.6vw,21px);color:var(--fg)}
+.hero-acts{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+.hero-acts .btn-ghost{background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero-note{position:absolute;z-index:3;left:0;right:0;bottom:22px;text-align:center;color:var(--ink-fg);font-size:15px;opacity:.85}
+@media (max-width:600px){.hero-copy{padding-top:110px}.sun{top:122px;right:22px;width:58px}}
+
+/* Datos clave en la portada: en 3 segundos, cuánto sale y qué incluye */
+.hero-facts{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.hero-facts li{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font-size:15px;font-weight:600;line-height:1.2;
+  background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 12%,transparent)}
+.hero-facts li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand-500)}
+.hero-facts b{font-variant-numeric:tabular-nums}
+/* Estrellas (sólo de noche) y humo de la chimenea */
+.stars{position:absolute;inset:0 0 40% 0;opacity:0;pointer-events:none;
+  background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 28% 8%,#fff 50%,transparent 51%),radial-gradient(1.8px 1.8px at 47% 26%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 63% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 30%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 90% 9%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 36% 40%,#fff 50%,transparent 51%),radial-gradient(1.1px 1.1px at 6% 44%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 57% 46%,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 95% 52%,#fff 50%,transparent 51%),radial-gradient(1.1px 1.1px at 20% 60%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 71% 58%,#fff 50%,transparent 51%)}
+:root[data-theme="dark"] .stars{opacity:.8;animation:titilar 5s ease-in-out infinite alternate}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stars{opacity:.8;animation:titilar 5s ease-in-out infinite alternate}}
+@keyframes titilar{to{opacity:.45}}
+.smoke circle{fill:#dfe7ea;opacity:0;transform-box:fill-box;transform-origin:center;animation:humo 6s ease-out infinite}
+.smoke circle:nth-child(2){animation-delay:2s}.smoke circle:nth-child(3){animation-delay:4s}
+@keyframes humo{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.55}100%{opacity:0;transform:translate(26px,-90px) scale(2.2)}}
+@media (prefers-reduced-motion:reduce){.stars,.smoke circle{animation:none!important}.smoke circle{opacity:.35}}
+
+/* Firma: la línea de las sierras como borde */
+.ridge{display:block;width:100%;height:clamp(36px,6vw,80px);margin-bottom:-1px}
+.ridge path{fill:var(--fill,var(--surface))}
+
+/* ── Texto que se enciende (efecto 2) ── */
+.words{background:var(--surface)}
+.words .fx-stick{display:grid;place-items:center;padding:0 clamp(16px,6vw,80px)}
+.words-in{display:grid;gap:clamp(22px,4vh,40px);justify-items:start}
+.words-tag{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.words-tag::before{content:"";width:28px;height:2px;background:var(--brand-500);border-radius:2px}
+.brook{width:min(340px,80%);height:40px;color:var(--accent-text)}
+.brook path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0,var(--p) * 1.4,1))}
+@media (max-width:600px){.words.fx-pin{height:170vh}.big-words{font-size:36px}}
+.big-words{max-width:21ch;font-family:var(--font-display);font-size:clamp(32px,5vw,64px);line-height:1.12;letter-spacing:-.025em}
+.big-words .w:nth-child(4),.big-words .w:nth-child(9),.big-words .w:nth-child(10){color:var(--brand-700)}
+:root[data-theme="dark"] .big-words .w:nth-child(4),:root[data-theme="dark"] .big-words .w:nth-child(9),:root[data-theme="dark"] .big-words .w:nth-child(10){color:var(--brand-300)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .big-words .w:nth-child(4),:root:not([data-theme="light"]) .big-words .w:nth-child(9),:root:not([data-theme="light"]) .big-words .w:nth-child(10){color:var(--brand-300)}}
+
+/* ── Secciones comunes ── */
+.sec{padding:clamp(72px,12vh,140px) 0}
+.sec-head{display:grid;gap:14px;margin-bottom:clamp(36px,6vh,64px);max-width:44ch}
+.sec h2{font-family:var(--font-display);font-weight:400;font-size:clamp(36px,5vw,64px);line-height:1.04;letter-spacing:-.03em}
+.sec-head p{color:var(--muted)}
+
+/* ── Las cabañas ── */
+.cabins{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(18px,2.4vw,32px)}
+.cabin{grid-column:span 4;display:flex;flex-direction:column;background:var(--surface);border-radius:var(--radius);overflow:hidden}
+.cabin-art{aspect-ratio:4/3;background:linear-gradient(var(--sky-top),var(--sky-low));position:relative}
+.cabin-art svg{position:absolute;inset:0;width:100%;height:100%}
+.cabin-body{display:flex;flex-direction:column;gap:14px;padding:24px 24px 26px;flex:1}
+.cabin h3{font-family:var(--font-display);font-weight:400;font-size:30px;line-height:1.05;letter-spacing:-.02em}
+.cap{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--brand-700);font-size:16px}
+.cap svg{width:20px;height:20px}
+.feat{display:grid;gap:6px;color:var(--muted);font-size:16.5px}
+.feat li{display:flex;gap:10px;align-items:baseline}
+.feat li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--brand-500);translate:0 -2px}
+.price{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:0}
+.price b{font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.price span{color:var(--muted);font-size:15px}
+.cabin .btn{width:100%}
+.cabin.is-big{grid-column:span 4}
+@media (max-width:980px){.cabin{grid-column:span 6}.cabin.is-big{grid-column:span 12}.cabin.is-big .cabin-art{aspect-ratio:16/7}}
+@media (max-width:640px){.cabin,.cabin.is-big{grid-column:span 12}.cabin.is-big .cabin-art{aspect-ratio:4/3}}
+:root[data-theme="dark"] .cap{color:var(--brand-300)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cap{color:var(--brand-300)}}
+.shared{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--muted);font-size:16.5px}
+.shared strong{color:var(--fg)}
+
+/* ── Qué hacer cerca: carrusel que se desliza con el dedo, el trackpad o las flechas ── */
+.near{background:var(--ink);color:var(--ink-fg)}
+.near .sec-head p{color:var(--ink-muted)}
+.near-top{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px;margin-bottom:clamp(36px,6vh,64px)}
+.arrows button{width:52px;height:52px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink-fg) 30%,transparent);background:transparent;color:var(--ink-fg);cursor:pointer;display:grid;place-items:center}
+.arrows button:hover{border-color:var(--ink-fg)}
+.arrows button:disabled{opacity:.35;cursor:default}
+.arrows svg{width:22px;height:22px}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--gutter),calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+  padding:4px max(var(--gutter),calc((100vw - var(--wrap)) / 2 + var(--gutter))) 26px;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.spot{flex:0 0 min(340px,78vw);scroll-snap-align:start;border-radius:var(--radius);background:color-mix(in srgb,var(--ink-fg) 7%,var(--ink));overflow:hidden;display:flex;flex-direction:column}
+.spot-art{aspect-ratio:5/4;position:relative;overflow:hidden}
+.spot-art svg{position:absolute;inset:0;width:100%;height:100%}
+.spot-body{padding:20px 22px 24px;display:grid;gap:8px}
+.spot h3{font-family:var(--font-display);font-weight:400;font-size:25px;line-height:1.1}
+.spot p{color:var(--ink-muted);font-size:16.5px;line-height:1.5}
+.spot .dist{display:inline-flex;align-items:center;gap:8px;color:#a9cdf0;font-weight:600;font-size:15px}
+.spot .dist svg{width:18px;height:18px}
+.rail-bar{height:3px;background:color-mix(in srgb,var(--ink-fg) 15%,transparent);border-radius:3px;margin:0 var(--gutter);max-width:calc(var(--wrap) - 2 * var(--gutter));overflow:hidden}
+@media (min-width:1260px){.rail-bar{margin:0 auto}}
+.rail-bar i{display:block;height:100%;width:30%;background:var(--ink-fg);border-radius:3px;transform:translateX(calc(var(--rp,0) * 233.3%))}
+
+/* ── Imagen que se expande: el cielo de noche (efecto 4) ── */
+.expand .fx-stick{background:var(--ink)}
+.ex-frame{--t:clamp(0,calc(var(--p) / .75),1);--e:calc(var(--t) * var(--t) * (3 - 2 * var(--t)));position:absolute;inset:0;
+  clip-path:inset(calc((1 - var(--e)) * 22vh) calc((1 - var(--e)) * 26vw) round calc((1 - var(--e)) * 36px))}
+.ex-media{display:block;width:100%;height:100%;transform:scale(calc(1.3 - var(--e) * .3))}
+.ex-cap{position:absolute;left:0;right:0;top:17vh;padding:0 var(--gutter);text-align:center;color:#f3f6fb;font-family:var(--font-display);font-size:clamp(34px,5.4vw,70px);line-height:1.05;letter-spacing:-.03em;
+  text-shadow:0 4px 30px rgba(0,0,0,.5);opacity:clamp(0,calc((var(--p) - .62) * 5),1)}
+.ex-cap small{display:block;margin-top:14px;font-family:var(--font);font-size:clamp(17px,1.6vw,20px);letter-spacing:0;color:#c9d6e6}
+@media (max-width:820px){.ex-frame{clip-path:inset(calc((1 - var(--e)) * 24vh) calc((1 - var(--e)) * 10vw) round calc((1 - var(--e)) * 28px))}}
+
+/* ── Tarifas ── */
+.rates{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.table-wrap{background:var(--surface);border-radius:var(--radius);padding:8px clamp(14px,2.4vw,28px)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding:18px 0 6px;color:var(--muted);font-size:15.5px}
+th,td{text-align:left;padding:16px 8px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+thead th{font-size:14.5px;color:var(--muted);font-weight:600}
+tbody th{font-weight:600}
+tbody th small{display:block;font-weight:400;color:var(--muted);font-size:15px}
+td{font-weight:600;font-size:18px;white-space:nowrap}
+.season{margin:12px 0 18px;color:var(--muted);font-size:15.5px}
+.rules{display:grid;gap:0;border-top:1px solid var(--line)}
+.rules li{display:grid;grid-template-columns:30px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rules svg{width:26px;height:26px;color:var(--brand-600)}
+.rules b{display:block;font-weight:700}
+.rules li>span>span{color:var(--muted);font-size:16.5px}
+@media (max-width:860px){.rates{grid-template-columns:1fr}}
+@media (max-width:420px){th,td{padding-right:4px}td{font-size:17px}}
+
+/* ── Consultar ── */
+.ask{background:var(--surface)}
+.ask-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--bg);border-radius:var(--radius);padding:clamp(20px,3vw,34px);box-shadow:0 30px 60px -40px rgba(20,40,30,.45)}
+.field{display:grid;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-weight:600;font-size:16px}
+label small{font-weight:400;color:var(--muted)}
+input,select{width:100%;min-height:52px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font:400 17px var(--font)}
+input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.form .btn{grid-column:1/-1;width:100%;margin-top:6px}
+.form-note{grid-column:1/-1;color:var(--muted);font-size:15px;text-align:center}
+.form-err{grid-column:1/-1;color:#b3261e;font-weight:600;font-size:15.5px;min-height:0}
+@media (max-width:860px){.ask-grid{grid-template-columns:1fr}}
+@media (max-width:420px){.form{grid-template-columns:1fr}}
+.route{margin-top:28px;display:grid;gap:0;counter-reset:r}
+.route li{counter-increment:r;display:grid;grid-template-columns:40px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.route li::before{content:counter(r);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand-700);color:#fff;font-weight:700;font-size:16px}
+.route b{display:block}
+.route span{color:var(--muted);font-size:16.5px}
+.map{margin-top:24px;border-radius:var(--radius,18px);overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.map iframe{display:block;width:100%;height:230px;border:0}
+.ask-acts{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+
+/* ── Pie ── */
+.foot{background:var(--ink);color:var(--ink-fg);padding:56px 0 40px}
+.foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px}
+.foot .brand{color:var(--ink-fg)}
+.foot p,.foot li{color:var(--ink-muted);font-size:16px}
+.foot a{color:var(--ink-fg)}
+.foot ul{display:grid;gap:6px}
+
+/* ── WhatsApp flotante ── */
+.wa-float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;
+  display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border-radius:999px;
+  background:#25d366;color:#06301a;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.35)}
+.wa-float svg{width:26px;height:26px}
+.wa-float:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+@media (max-width:600px){.wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.wa-float{padding:0 13px}}
+</style>
+</head>
+<body>
+<div id="demo-aviso" role="note" style="all:initial;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding:10px 16px;background:#141414;color:#fff;font:500 14px/1.4 -apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;position:relative;z-index:2147483000">
+  <span>Proyecto de práctica de Alejo Slek: el negocio y sus datos son ficticios.</span>
+  <a href="../../" style="color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px">← Volver</a>
+</div>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="bar">
+  <a class="brand" href="#" aria-label="Tabaquillo Azul, inicio">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2f5d46"/><path d="M5 30l9-12 6 7 5-5 10 10z" fill="#eef3f0"/><circle cx="28" cy="12" r="4" fill="#7fb0e0"/></svg>
+    Tabaquillo Azul
+  </a>
+  <nav aria-label="Secciones">
+    <a href="#cabanas">Cabañas</a>
+    <a href="#tarifas">Tarifas</a>
+    <a class="nav-cta" href="#consultar">Consultar</a>
+  </nav>
+</header>
+
+<main id="contenido">
+  <section class="hero fx-view" aria-labelledby="titulo">
+    <div class="layer" style="--depth:-3" aria-hidden="true"><div class="stars"></div></div>
+    <div class="layer" style="--depth:-6" aria-hidden="true"><div class="sun"></div></div>
+    <div class="layer" style="--depth:-12" aria-hidden="true">
+      <svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet"><path d="M0 330 L120 290 L260 300 L380 230 L470 250 L600 170 L700 205 L820 120 L900 150 L1010 110 L1120 170 L1240 150 L1360 210 L1480 190 L1600 230 V600 H0Z" fill="var(--m-far)"/></svg>
+    </div>
+    <div class="layer" style="--depth:4" aria-hidden="true">
+      <svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet"><path d="M0 410 C140 360 230 380 340 340 S560 300 660 330 S860 260 980 290 S1180 330 1300 300 S1500 320 1600 300 V600 H0Z" fill="var(--m-mid)"/></svg>
+    </div>
+    <div class="layer" style="--depth:12" aria-hidden="true">
+      <svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet">
+        <path d="M0 470 C180 430 300 455 460 420 S760 440 900 410 S1200 450 1360 420 S1540 440 1600 430 V600 H0Z" fill="var(--m-near)"/>
+        <!-- cabaña chiquita con luz -->
+        <g transform="translate(1060 372)"><path d="M0 50 L34 20 L68 50 V78 H0Z" fill="var(--m-front)"/><rect x="26" y="52" width="14" height="14" rx="2" fill="#f4d58d"/><rect x="48" y="14" width="8" height="20" fill="var(--m-front)"/><g class="smoke"><circle cx="52" cy="8" r="6"/><circle cx="52" cy="8" r="6"/><circle cx="52" cy="8" r="6"/></g></g>
+        <!-- tabaquillos -->
+        <g fill="var(--m-front)"><g transform="translate(220 470) scale(1.4)"><path d="M0 0 C2 -18 -6 -30 2 -46 M2 -30 C10 -38 18 -40 26 -48" fill="none" stroke="var(--m-front)" stroke-width="7" stroke-linecap="round"/><circle cx="-4" cy="-56" r="18"/><circle cx="14" cy="-64" r="20"/><circle cx="30" cy="-54" r="15"/><circle cx="6" cy="-46" r="14"/><circle cx="22" cy="-44" r="12"/></g><g transform="translate(1300 452) scale(1.1)"><path d="M0 0 C2 -18 -6 -30 2 -46 M2 -30 C10 -38 18 -40 26 -48" fill="none" stroke="var(--m-front)" stroke-width="7" stroke-linecap="round"/><circle cx="-4" cy="-56" r="18"/><circle cx="14" cy="-64" r="20"/><circle cx="30" cy="-54" r="15"/><circle cx="6" cy="-46" r="14"/><circle cx="22" cy="-44" r="12"/></g><g transform="translate(1380 446) scale(0.8)"><path d="M0 0 C2 -18 -6 -30 2 -46 M2 -30 C10 -38 18 -40 26 -48" fill="none" stroke="var(--m-front)" stroke-width="7" stroke-linecap="round"/><circle cx="-4" cy="-56" r="18"/><circle cx="14" cy="-64" r="20"/><circle cx="30" cy="-54" r="15"/><circle cx="6" cy="-46" r="14"/><circle cx="22" cy="-44" r="12"/></g></g>
+      </svg>
+    </div>
+    <div class="layer" style="--depth:20" aria-hidden="true">
+      <svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet"><path d="M0 540 C200 500 380 530 560 505 S900 520 1080 500 S1400 530 1600 505 V600 H0Z" fill="var(--m-front)"/></svg>
+    </div>
+    <div class="hero-copy">
+      <h1 id="titulo">Tres cabañas al pie del Champaquí.</h1>
+      <p class="hero-sub">Piedra, madera y salamandra en Villa Yacanto, Calamuchita. Para 2, 4 o 6 personas.</p>
+      <div class="hero-acts">
+        <a class="btn" href="#consultar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+          Consultá disponibilidad
+        </a>
+        <a class="btn btn-ghost" href="#cabanas">Ver las cabañas</a>
+      </div>
+      <ul class="hero-facts" aria-label="Datos clave">
+        <li><span>Desde <b>$72.000</b> la noche</span></li>
+        <li>Mascotas en 2 cabañas</li>
+        <li>Seña del 30 %</li>
+      </ul>
+    </div>
+    <p class="hero-note" aria-hidden="true">A unos 150 km de Córdoba capital</p>
+  </section>
+
+  <section class="fx-pin words" style="--len:210vh" aria-label="Cómo es estar acá">
+    <div class="fx-stick">
+      <div class="words-in">
+        <span class="words-tag">Villa Yacanto · 900 m</span>
+        <p class="big-words" data-words>Acá se escucha el arroyo, se prende la salamandra y el celular, si querés, se queda en la mochila.</p>
+        <svg class="brook" viewBox="0 0 340 40" aria-hidden="true"><path pathLength="1" d="M4 20 C40 4 70 36 110 20 S180 4 220 20 S290 36 336 20"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cabanas" aria-labelledby="t-cabanas">
+    <div class="wrap">
+      <div class="sec-head fx-in">
+        <h2 id="t-cabanas">Elegí tu cabaña</h2>
+        <p>Las tres están en el mismo parque de una hectárea, separadas entre árboles. Cada una tiene su parrilla y su lugar para el auto.</p>
+      </div>
+      <div class="cabins">
+        <article class="cabin fx-in">
+          <div class="cabin-art" aria-hidden="true">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice"><path d="M0 220 C80 200 160 215 240 200 S360 210 400 205 V300 H0Z" fill="var(--m-mid)"/><g transform="translate(130 120)"><path d="M0 70 L70 18 L140 70 V140 H0Z" fill="var(--brand-800)"/><path d="M-10 74 L70 12 L150 74" fill="none" stroke="var(--m-front)" stroke-width="10" stroke-linejoin="round"/><rect x="56" y="86" width="28" height="54" rx="3" fill="#6b4a2c"/><rect x="18" y="86" width="24" height="22" rx="3" fill="#f4d58d"/><rect x="98" y="86" width="24" height="22" rx="3" fill="#f4d58d"/></g><path d="M0 268 C120 250 260 262 400 252 V300 H0Z" fill="var(--m-near)"/></svg>
+          </div>
+          <div class="cabin-body">
+            <span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.4 0 4 1.4 4.5 4"/></svg>Para 2 personas</span>
+            <h3>Molle</h3>
+            <ul class="feat">
+              <li>Monoambiente con cama de dos plazas</li>
+              <li>Galería que mira a las sierras</li>
+              <li>Salamandra a leña y kitchenette</li>
+            </ul>
+            <div class="price"><b>$72.000</b><span>por noche, temporada baja</span></div>
+            <a class="btn btn-ghost" href="#demo" data-demo="WhatsApp" target="_blank" rel="noopener">Consultar por Molle</a>
+          </div>
+        </article>
+        <article class="cabin fx-in" style="--d:.1s">
+          <div class="cabin-art" aria-hidden="true">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice"><path d="M0 215 C90 195 170 212 250 196 S360 206 400 200 V300 H0Z" fill="var(--m-mid)"/><g transform="translate(95 92)"><path d="M0 84 L105 16 L210 84 V168 H0Z" fill="var(--brand-800)"/><path d="M-12 90 L105 8 L222 90" fill="none" stroke="var(--m-front)" stroke-width="11" stroke-linejoin="round"/><rect x="88" y="104" width="34" height="64" rx="3" fill="#6b4a2c"/><rect x="22" y="102" width="40" height="26" rx="3" fill="#f4d58d"/><rect x="148" y="102" width="40" height="26" rx="3" fill="#f4d58d"/><rect x="90" y="44" width="30" height="22" rx="3" fill="#f4d58d"/><rect x="160" y="18" width="16" height="40" fill="var(--m-front)"/></g><path d="M0 270 C140 250 270 264 400 254 V300 H0Z" fill="var(--m-near)"/></svg>
+          </div>
+          <div class="cabin-body">
+            <span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.4 0 4 1.4 4.5 4"/></svg>Para 4 personas</span>
+            <h3>Peperina</h3>
+            <ul class="feat">
+              <li>Un dormitorio y entrepiso con dos camas</li>
+              <li>Cocina completa y living con salamandra</li>
+              <li>Ideal para una familia con chicos</li>
+            </ul>
+            <div class="price"><b>$98.000</b><span>por noche, temporada baja</span></div>
+            <a class="btn btn-ghost" href="#demo" data-demo="WhatsApp" target="_blank" rel="noopener">Consultar por Peperina</a>
+          </div>
+        </article>
+        <article class="cabin is-big fx-in" style="--d:.2s">
+          <div class="cabin-art" aria-hidden="true">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice"><path d="M0 212 C90 192 170 208 250 192 S360 202 400 196 V300 H0Z" fill="var(--m-mid)"/><g transform="translate(40 96)"><path d="M0 76 L80 22 L160 76 V164 H0Z" fill="var(--brand-800)"/><path d="M-10 80 L80 14 L170 80" fill="none" stroke="var(--m-front)" stroke-width="10" stroke-linejoin="round"/><rect x="150" y="76" width="160" height="88" fill="var(--brand-700)"/><path d="M150 76 L310 76 L300 60 L160 60Z" fill="var(--m-front)"/><rect x="64" y="100" width="32" height="64" rx="3" fill="#6b4a2c"/><rect x="16" y="98" width="34" height="24" rx="3" fill="#f4d58d"/><rect x="110" y="98" width="34" height="24" rx="3" fill="#f4d58d"/><rect x="176" y="98" width="110" height="34" rx="3" fill="#f4d58d"/></g><path d="M0 270 C140 250 270 264 400 254 V300 H0Z" fill="var(--m-near)"/></svg>
+          </div>
+          <div class="cabin-body">
+            <span class="cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.4 0 4 1.4 4.5 4"/></svg>Para 6 personas</span>
+            <h3>Tabaquillo</h3>
+            <ul class="feat">
+              <li>Dos dormitorios y dos baños</li>
+              <li>Ventanal grande y quincho propio</li>
+              <li>Para dos familias o un grupo de amigos</li>
+            </ul>
+            <div class="price"><b>$135.000</b><span>por noche, temporada baja</span></div>
+            <a class="btn btn-ghost" href="#demo" data-demo="WhatsApp" target="_blank" rel="noopener">Consultar por Tabaquillo</a>
+          </div>
+        </article>
+      </div>
+      <p class="shared fx-in"><span><strong>En todas:</strong> ropa de cama y toallas</span><span>Wi-Fi</span><span>Pileta (de diciembre a marzo)</span><span>Leña incluida</span></p>
+    </div>
+  </section>
+
+  <svg class="ridge" viewBox="0 0 1600 80" preserveAspectRatio="none" aria-hidden="true" style="--fill:var(--ink);background:var(--bg)"><path d="M0 80 V60 L140 42 L260 52 L400 24 L520 38 L640 10 L760 30 L900 18 L1040 44 L1180 30 L1320 50 L1460 36 L1600 48 V80Z"/></svg>
+  <section class="sec near" aria-labelledby="t-cerca">
+    <div class="wrap near-top">
+      <div class="sec-head fx-in">
+        <h2 id="t-cerca">Qué hacer cerca</h2>
+        <p>Deslizá de costado para ver más. Los tiempos son aproximados, en auto desde las cabañas.</p>
+      </div>
+      <div class="arrows" aria-label="Mover la lista">
+        <button type="button" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" data-dir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul class="rail" tabindex="0" aria-label="Lugares y actividades cerca de las cabañas">
+      <li class="spot">
+        <div class="spot-art" aria-hidden="true"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><rect width="400" height="320" fill="#2b4a63"/><path d="M0 250 L120 150 L170 180 L250 70 L320 150 L400 120 V320 H0Z" fill="#5f8299"/><path d="M230 95 L250 70 L272 100 L258 94 L248 104Z" fill="#eef3f0"/><path d="M0 290 C120 260 260 280 400 262 V320 H0Z" fill="#20402f"/><path d="M70 300 L130 255 L180 262 L250 210" fill="none" stroke="#f4d58d" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/></svg></div>
+        <div class="spot-body"><h3>Subir al Champaquí</h3><p>El cerro más alto de Córdoba. Te pasamos el contacto de guías de la zona para hacerlo en el día o con noche en refugio.</p><span class="dist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-11 4 6 3-4 5 9z"/></svg>Sale desde la zona</span></div>
+      </li>
+      <li class="spot">
+        <div class="spot-art" aria-hidden="true"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><rect width="400" height="320" fill="#24433a"/><path d="M0 120 C90 150 140 110 220 150 S340 190 400 170 V320 H0Z" fill="#3c6a5a"/><path d="M0 190 C100 220 160 180 250 210 S360 250 400 240 V320 H0Z" fill="#6aa0c4"/><path d="M40 230 q30-10 60 0 M160 250 q30-10 60 0 M280 270 q30-10 60 0" fill="none" stroke="#d9ecf7" stroke-width="4" stroke-linecap="round"/><ellipse cx="300" cy="200" rx="34" ry="12" fill="#8c8f84"/><ellipse cx="90" cy="285" rx="44" ry="14" fill="#8c8f84"/></svg></div>
+        <div class="spot-body"><h3>El arroyo, a pie</h3><p>Una bajada de diez minutos por el sendero del parque. Ollas de agua clara para meter los pies en verano.</p><span class="dist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M9 21l2-6 3 3v3M7 12l3-4 4 2 3 3"/></svg>10 minutos caminando</span></div>
+      </li>
+      <li class="spot">
+        <div class="spot-art" aria-hidden="true"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><rect width="400" height="320" fill="#3a5a6f"/><path d="M0 230 H400 V320 H0Z" fill="#20402f"/><g fill="#eef3f0"><path d="M70 230 V150 L120 110 L170 150 V230Z"/><path d="M200 230 V170 L250 130 L300 170 V230Z"/></g><g fill="#7a3b2e"><path d="M60 156 L120 100 L180 156 L170 160 L120 116 L70 160Z"/><path d="M190 176 L250 120 L310 176 L300 180 L250 136 L200 180Z"/></g><g stroke="#2a3a30" stroke-width="3"><path d="M90 150 V230 M150 150 V230 M70 180 H170 M220 170 V230 M280 170 V230 M200 200 H300"/></g></svg></div>
+        <div class="spot-body"><h3>Villa General Belgrano</h3><p>Cervecerías, chocolate y casas de estilo alpino. Para una tarde de paseo.</p><span class="dist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16l1.5-5a2 2 0 0 1 2-1.5h7a2 2 0 0 1 2 1.5L19 16M4 16h16v3H4zM7 19v1.5M17 19v1.5"/></svg>Cerca de 1 hora</span></div>
+      </li>
+      <li class="spot">
+        <div class="spot-art" aria-hidden="true"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><rect width="400" height="320" fill="#6b5a3e"/><circle cx="310" cy="80" r="40" fill="#f4d58d"/><path d="M0 240 C120 210 260 230 400 205 V320 H0Z" fill="#20402f"/><g fill="#2a1f14"><path d="M130 240 l8-50 h70 l18-24 l14 6 l-10 24 v44 h-12 v-30 h-58 l-8 30z"/><circle cx="185" cy="160" r="10"/><path d="M178 170 l-6 24 h22 l-4-24z"/></g></svg></div>
+        <div class="spot-body"><h3>Cabalgatas</h3><p>Con baqueanos de Yacanto, de una hora o de medio día. Las coordinamos por vos.</p><span class="dist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Te pasan a buscar</span></div>
+      </li>
+      <li class="spot">
+        <div class="spot-art" aria-hidden="true"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><rect width="400" height="320" fill="#0b1626"/><g fill="#eef3f8"><circle cx="40" cy="40" r="2"/><circle cx="120" cy="70" r="1.6"/><circle cx="200" cy="30" r="2.4"/><circle cx="280" cy="90" r="1.6"/><circle cx="350" cy="50" r="2"/><circle cx="80" cy="130" r="1.4"/><circle cx="170" cy="110" r="1.8"/><circle cx="320" cy="150" r="1.4"/><circle cx="240" cy="160" r="2"/></g><path d="M20 180 Q200 40 380 170" fill="none" stroke="#9fb7d8" stroke-opacity=".35" stroke-width="30" stroke-linecap="round"/><path d="M0 260 L90 220 L160 240 L240 200 L320 230 L400 210 V320 H0Z" fill="#0f2018"/></svg></div>
+        <div class="spot-body"><h3>Cielo sin luces</h3><p>No hay ciudad cerca: en noches despejadas se ve la Vía Láctea desde la galería.</p><span class="dist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Desde tu cabaña</span></div>
+      </li>
+      <li class="spot">
+        <div class="spot-art" aria-hidden="true"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><rect width="400" height="320" fill="#355a4a"/><g fill="#1c3a2b"><path d="M40 260 L80 120 L120 260Z"/><path d="M110 260 L160 90 L210 260Z"/><path d="M200 260 L245 130 L290 260Z"/><path d="M280 260 L330 100 L380 260Z"/></g><path d="M0 250 H400 V320 H0Z" fill="#20402f"/><path d="M180 320 C200 290 190 270 210 250" fill="none" stroke="#d6c6a4" stroke-width="10" stroke-linecap="round"/></svg></div>
+        <div class="spot-body"><h3>La Cumbrecita</h3><p>El pueblo peatonal entre pinos, con cascada y senderos cortos para hacer con chicos.</p><span class="dist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16l1.5-5a2 2 0 0 1 2-1.5h7a2 2 0 0 1 2 1.5L19 16M4 16h16v3H4zM7 19v1.5M17 19v1.5"/></svg>Cerca de 1 h 30</span></div>
+      </li>
+    </ul>
+    <div class="rail-bar" aria-hidden="true"><i></i></div>
+  </section>
+
+  <section class="fx-pin expand" style="--len:250vh" aria-labelledby="t-noche">
+    <div class="fx-stick">
+      <div class="ex-frame">
+        <svg class="ex-media" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración: el cielo estrellado sobre las sierras y la cabaña con la luz prendida">
+          <defs>
+            <linearGradient id="noche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b16"/><stop offset=".7" stop-color="#13263a"/><stop offset="1" stop-color="#1e3a4a"/></linearGradient>
+            <radialGradient id="via" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b9c9e6" stop-opacity=".38"/><stop offset="1" stop-color="#b9c9e6" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="1600" height="1000" fill="url(#noche)"/>
+          <ellipse cx="800" cy="380" rx="900" ry="120" fill="url(#via)" transform="rotate(-18 800 380)"/>
+          <g fill="#f2f5fb"><circle cx="663" cy="154" r="1.8" opacity="0.5"/><circle cx="148" cy="548" r="1" opacity="0.85"/><circle cx="1193" cy="59" r="2.2" opacity="0.7"/><circle cx="76" cy="88" r="1.8" opacity="1"/><circle cx="143" cy="246" r="1" opacity="1"/><circle cx="121" cy="579" r="1" opacity="0.7"/><circle cx="1291" cy="596" r="1" opacity="1"/><circle cx="101" cy="226" r="1" opacity="0.7"/><circle cx="593" cy="429" r="1.2" opacity="0.5"/><circle cx="1169" cy="315" r="2.2" opacity="0.7"/><circle cx="211" cy="595" r="2.2" opacity="0.7"/><circle cx="762" cy="99" r="2.2" opacity="0.5"/><circle cx="1155" cy="61" r="2.2" opacity="0.7"/><circle cx="1016" cy="544" r="1.8" opacity="0.85"/><circle cx="953" cy="599" r="1.8" opacity="0.85"/><circle cx="613" cy="254" r="1.2" opacity="0.7"/><circle cx="167" cy="588" r="1.5" opacity="1"/><circle cx="703" cy="459" r="1.5" opacity="0.5"/><circle cx="241" cy="524" r="1.8" opacity="0.7"/><circle cx="1550" cy="350" r="1.2" opacity="1"/><circle cx="863" cy="40" r="2.8" opacity="0.5"/><circle cx="1565" cy="571" r="2.2" opacity="0.85"/><circle cx="696" cy="358" r="2.2" opacity="1"/><circle cx="1187" cy="467" r="1" opacity="0.5"/><circle cx="552" cy="485" r="2.8" opacity="0.5"/><circle cx="124" cy="317" r="2.8" opacity="1"/><circle cx="582" cy="395" r="2.8" opacity="0.85"/><circle cx="46" cy="472" r="1.5" opacity="0.7"/><circle cx="1251" cy="119" r="1.8" opacity="0.5"/><circle cx="446" cy="294" r="1.2" opacity="0.7"/><circle cx="814" cy="400" r="1.8" opacity="0.5"/><circle cx="340" cy="459" r="1.8" opacity="0.85"/><circle cx="280" cy="440" r="2.2" opacity="0.85"/><circle cx="1446" cy="425" r="1.5" opacity="1"/><circle cx="472" cy="154" r="1" opacity="0.7"/><circle cx="309" cy="237" r="2.8" opacity="0.7"/><circle cx="24" cy="496" r="2.2" opacity="0.7"/><circle cx="538" cy="288" r="1" opacity="0.7"/><circle cx="858" cy="547" r="1.5" opacity="0.85"/><circle cx="257" cy="527" r="2.2" opacity="0.5"/><circle cx="935" cy="572" r="1.8" opacity="1"/><circle cx="817" cy="403" r="1" opacity="1"/><circle cx="1299" cy="410" r="1" opacity="0.7"/><circle cx="137" cy="213" r="1.8" opacity="0.7"/><circle cx="225" cy="348" r="2.2" opacity="0.5"/><circle cx="209" cy="0" r="2.2" opacity="0.7"/><circle cx="1098" cy="103" r="1.5" opacity="0.5"/><circle cx="144" cy="212" r="2.2" opacity="1"/><circle cx="304" cy="258" r="1.5" opacity="0.85"/><circle cx="971" cy="125" r="1" opacity="1"/><circle cx="954" cy="491" r="1.8" opacity="0.85"/><circle cx="175" cy="147" r="1" opacity="0.85"/><circle cx="1516" cy="271" r="1.8" opacity="0.7"/><circle cx="1057" cy="23" r="1.2" opacity="0.85"/><circle cx="300" cy="556" r="1" opacity="0.85"/><circle cx="1316" cy="93" r="2.8" opacity="0.85"/><circle cx="1061" cy="375" r="1.2" opacity="0.85"/><circle cx="1580" cy="228" r="2.2" opacity="0.85"/><circle cx="1303" cy="228" r="2.2" opacity="0.7"/><circle cx="490" cy="410" r="2.8" opacity="0.7"/><circle cx="409" cy="530" r="1.8" opacity="0.85"/><circle cx="1497" cy="29" r="1" opacity="0.85"/><circle cx="967" cy="265" r="1.2" opacity="0.85"/><circle cx="915" cy="357" r="1.5" opacity="0.5"/><circle cx="451" cy="104" r="1.2" opacity="1"/><circle cx="402" cy="345" r="1.2" opacity="1"/><circle cx="1278" cy="624" r="1" opacity="1"/><circle cx="1337" cy="352" r="2.8" opacity="0.5"/><circle cx="1352" cy="122" r="1.8" opacity="0.7"/><circle cx="979" cy="182" r="1.8" opacity="0.85"/><circle cx="177" cy="405" r="1.8" opacity="1"/><circle cx="1522" cy="86" r="2.8" opacity="0.7"/><circle cx="348" cy="130" r="1" opacity="0.7"/><circle cx="1209" cy="476" r="2.8" opacity="0.7"/><circle cx="1252" cy="610" r="1.8" opacity="0.85"/><circle cx="319" cy="561" r="2.2" opacity="0.7"/><circle cx="43" cy="14" r="2.8" opacity="0.5"/><circle cx="1078" cy="142" r="1.8" opacity="0.7"/><circle cx="432" cy="28" r="1.5" opacity="0.7"/><circle cx="599" cy="513" r="1.2" opacity="0.85"/><circle cx="531" cy="557" r="1.8" opacity="0.7"/><circle cx="124" cy="362" r="1.8" opacity="1"/><circle cx="1027" cy="133" r="2.2" opacity="0.7"/><circle cx="1072" cy="522" r="1" opacity="1"/><circle cx="1590" cy="187" r="2.2" opacity="0.5"/><circle cx="1589" cy="153" r="1.2" opacity="0.7"/><circle cx="969" cy="633" r="2.8" opacity="0.5"/><circle cx="1139" cy="63" r="1.5" opacity="1"/><circle cx="1590" cy="108" r="2.2" opacity="0.5"/><circle cx="508" cy="195" r="1.5" opacity="0.5"/><circle cx="1581" cy="100" r="2.2" opacity="1"/><circle cx="1150" cy="28" r="1" opacity="1"/><circle cx="666" cy="627" r="2.2" opacity="0.7"/><circle cx="1418" cy="283" r="1.8" opacity="1"/><circle cx="1039" cy="253" r="2.8" opacity="0.85"/><circle cx="1145" cy="207" r="1.8" opacity="0.7"/><circle cx="853" cy="124" r="1.8" opacity="1"/><circle cx="647" cy="74" r="2.8" opacity="0.7"/><circle cx="877" cy="74" r="1.2" opacity="0.85"/><circle cx="250" cy="158" r="2.8" opacity="0.85"/><circle cx="292" cy="259" r="1.2" opacity="1"/><circle cx="449" cy="96" r="1.8" opacity="1"/><circle cx="333" cy="229" r="1.2" opacity="1"/><circle cx="1055" cy="413" r="1.5" opacity="1"/><circle cx="400" cy="365" r="1.5" opacity="0.5"/><circle cx="1478" cy="374" r="1" opacity="0.85"/><circle cx="1134" cy="469" r="1.8" opacity="0.5"/><circle cx="787" cy="339" r="2.2" opacity="0.85"/><circle cx="1049" cy="65" r="1" opacity="0.7"/><circle cx="214" cy="86" r="1.5" opacity="0.85"/><circle cx="81" cy="185" r="1.5" opacity="0.7"/><circle cx="864" cy="264" r="1.8" opacity="0.7"/><circle cx="1098" cy="527" r="2.2" opacity="1"/><circle cx="1434" cy="334" r="1" opacity="0.85"/><circle cx="117" cy="187" r="1.8" opacity="0.5"/><circle cx="550" cy="17" r="2.8" opacity="0.5"/><circle cx="533" cy="85" r="2.2" opacity="0.7"/><circle cx="136" cy="270" r="1" opacity="1"/><circle cx="23" cy="347" r="2.2" opacity="1"/><circle cx="548" cy="636" r="1.2" opacity="0.5"/><circle cx="1079" cy="244" r="1" opacity="0.7"/><circle cx="536" cy="51" r="1.2" opacity="0.7"/><circle cx="638" cy="312" r="2.2" opacity="0.7"/><circle cx="593" cy="456" r="2.2" opacity="0.7"/><circle cx="554" cy="355" r="1" opacity="0.85"/><circle cx="75" cy="15" r="1" opacity="0.7"/><circle cx="1053" cy="486" r="1.2" opacity="1"/><circle cx="217" cy="442" r="2.8" opacity="1"/><circle cx="1118" cy="402" r="2.2" opacity="0.85"/><circle cx="1408" cy="220" r="1.2" opacity="0.85"/><circle cx="406" cy="143" r="1.8" opacity="0.85"/><circle cx="111" cy="132" r="1" opacity="0.5"/><circle cx="1280" cy="261" r="1.8" opacity="0.7"/><circle cx="113" cy="86" r="2.8" opacity="1"/><circle cx="1036" cy="288" r="2.2" opacity="0.7"/><circle cx="1418" cy="300" r="1" opacity="1"/><circle cx="379" cy="161" r="1.5" opacity="1"/><circle cx="7" cy="269" r="1.5" opacity="0.85"/><circle cx="1120" cy="331" r="1.2" opacity="0.5"/><circle cx="633" cy="223" r="1.5" opacity="0.7"/><circle cx="2" cy="343" r="1.8" opacity="0.5"/><circle cx="972" cy="285" r="2.2" opacity="0.7"/><circle cx="508" cy="516" r="1" opacity="0.5"/><circle cx="541" cy="91" r="1.2" opacity="1"/><circle cx="1201" cy="42" r="1.8" opacity="0.5"/><circle cx="613" cy="311" r="2.8" opacity="0.7"/><circle cx="173" cy="599" r="2.2" opacity="0.7"/><circle cx="1346" cy="610" r="1.8" opacity="0.85"/><circle cx="1475" cy="506" r="1.2" opacity="0.85"/><circle cx="1483" cy="633" r="2.8" opacity="0.7"/><circle cx="89" cy="525" r="2.8" opacity="1"/><circle cx="1502" cy="517" r="1.2" opacity="0.5"/><circle cx="1405" cy="598" r="2.8" opacity="0.7"/><circle cx="174" cy="31" r="1" opacity="0.7"/><circle cx="1304" cy="369" r="1" opacity="1"/><circle cx="924" cy="571" r="1" opacity="0.5"/><circle cx="1282" cy="544" r="2.8" opacity="0.7"/><circle cx="1002" cy="270" r="1" opacity="1"/><circle cx="143" cy="515" r="2.2" opacity="0.5"/><circle cx="1350" cy="538" r="1" opacity="1"/><circle cx="516" cy="76" r="1.5" opacity="0.7"/><circle cx="1493" cy="210" r="1.2" opacity="1"/><circle cx="1011" cy="391" r="1" opacity="1"/><circle cx="1400" cy="294" r="1" opacity="0.7"/><circle cx="158" cy="614" r="1.2" opacity="0.85"/><circle cx="520" cy="311" r="2.2" opacity="0.7"/><circle cx="25" cy="493" r="1" opacity="1"/><circle cx="550" cy="101" r="2.8" opacity="0.7"/><circle cx="1383" cy="501" r="1.5" opacity="0.85"/><circle cx="951" cy="477" r="1.8" opacity="0.5"/></g>
+          <path d="M0 760 L160 700 L300 720 L460 640 L600 690 L760 600 L900 660 L1060 620 L1220 690 L1380 650 L1600 700 V1000 H0Z" fill="#0f2230"/>
+          <path d="M0 860 C240 820 460 850 700 820 S1160 850 1600 815 V1000 H0Z" fill="#0b1a12"/>
+          <g transform="translate(740 770)"><path d="M0 70 L60 22 L120 70 V120 H0Z" fill="#081109"/><rect x="22" y="78" width="26" height="22" rx="3" fill="#f4d58d"/><rect x="72" y="78" width="26" height="22" rx="3" fill="#f4d58d"/><rect x="88" y="14" width="12" height="30" fill="#081109"/></g>
+        </svg>
+      </div>
+      <h2 class="ex-cap" id="t-noche">De noche, el cielo hace el show.<small>Sin ciudad cerca, las estrellas se ven de verdad.</small></h2>
+    </div>
+  </section>
+
+  <section class="sec" id="tarifas" aria-labelledby="t-tarifas">
+    <div class="wrap">
+      <div class="sec-head fx-in">
+        <h2 id="t-tarifas">Tarifas y reglas claras</h2>
+        <p>Precios por noche y por cabaña, no por persona. Se confirman al reservar.</p>
+      </div>
+      <div class="rates">
+        <div class="table-wrap fx-in">
+          <table>
+            <caption>Precio por noche, temporada 2026</caption>
+            <thead><tr><th scope="col">Cabaña</th><th scope="col">Baja</th><th scope="col">Alta</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Molle<small>2 personas</small></th><td>$72.000</td><td>$95.000</td></tr>
+              <tr><th scope="row">Peperina<small>4 personas</small></th><td>$98.000</td><td>$128.000</td></tr>
+              <tr><th scope="row">Tabaquillo<small>6 personas</small></th><td>$135.000</td><td>$175.000</td></tr>
+            </tbody>
+          </table>
+          <p class="season"><strong>Alta:</strong> de diciembre a febrero, julio y fines de semana largos. <strong>Baja:</strong> el resto del año.</p>
+        </div>
+        <ul class="rules fx-in" style="--d:.1s">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span><b>Noches mínimas</b><span>Dos en temporada baja, tres en temporada alta.</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span><b>Seña del 30 %</b><span>Por transferencia, para confirmar las fechas. El resto, al llegar.</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span><b>Si tenés que cancelar</b><span>Hasta 15 días antes te devolvemos la seña. Después, te queda como crédito por seis meses.</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Entrada y salida</b><span>Entrás desde las 14 y salís hasta las 10. Si la cabaña está libre, lo charlamos.</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M8 17.5c0-2.5 1.8-5 4-5s4 2.5 4 5c0 1.6-1.3 2.5-4 2.5s-4-.9-4-2.5z"/></svg><span><b>Mascotas</b><span>Bienvenidas en Molle y Peperina, avisando antes.</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <svg class="ridge" viewBox="0 0 1600 80" preserveAspectRatio="none" aria-hidden="true" style="--fill:var(--surface);background:var(--bg)"><path d="M0 80 V60 L140 42 L260 52 L400 24 L520 38 L640 10 L760 30 L900 18 L1040 44 L1180 30 L1320 50 L1460 36 L1600 48 V80Z"/></svg>
+  <section class="sec ask" id="consultar" aria-labelledby="t-consultar">
+    <div class="wrap ask-grid">
+      <div>
+        <div class="sec-head fx-in">
+          <h2 id="t-consultar">Consultá disponibilidad</h2>
+          <p>Elegí las fechas y te contestamos por WhatsApp con el precio final. Respondemos en el día.</p>
+        </div>
+        <h3 class="fx-in" style="font-family:var(--font-display);font-weight:400;font-size:26px">Cómo llegar</h3>
+        <ol class="route" style="padding:0;list-style:none">
+          <li><span><b>Desde Córdoba, por la ruta 5</b><span>Hasta Santa Rosa de Calamuchita, pasando por Villa General Belgrano.</span></span></li>
+          <li><span><b>De Santa Rosa a Villa Yacanto</b><span>Por el camino de montaña, todo asfaltado.</span></span></li>
+          <li><span><b>Los últimos 2 km, de tierra</b><span>Se hacen con cualquier auto. Al llegar al pueblo te mandamos la ubicación exacta.</span></span></li>
+        </ol>
+        <div class="map"><iframe title="Mapa de Villa Yacanto" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=-64.7800%2C-32.1200%2C-64.7300%2C-32.0850&amp;layer=mapnik"></iframe></div>
+        <div class="ask-acts">
+          <a class="btn btn-ghost" href="#demo" data-demo="Google Maps" target="_blank" rel="noopener">Ver Villa Yacanto en el mapa</a>
+        </div>
+      </div>
+      <form class="form fx-in" data-wa="" novalidate>
+        <div class="field"><label for="f-in">Llegada</label><input id="f-in" name="llegada" type="date" required></div>
+        <div class="field"><label for="f-out">Salida</label><input id="f-out" name="salida" type="date" required></div>
+        <div class="field"><label for="f-pax">Personas</label>
+          <select id="f-pax" name="personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+        <div class="field"><label for="f-cab">Cabaña</label>
+          <select id="f-cab" name="cabana"><option value="">La que esté libre</option><option>Molle</option><option>Peperina</option><option>Tabaquillo</option></select></div>
+        <div class="field full"><label for="f-name">Tu nombre <small>(opcional)</small></label><input id="f-name" name="nombre" type="text" autocomplete="given-name"></div>
+        <p class="form-err" role="alert" id="f-err"></p>
+        <button class="btn" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Consultar por WhatsApp
+        </button>
+        <p class="form-note">Se abre WhatsApp con tu consulta escrita. No guardamos tus datos.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div style="display:grid;gap:12px;max-width:34ch">
+      <a class="brand" href="#">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2f5d46"/><path d="M5 30l9-12 6 7 5-5 10 10z" fill="#eef3f0"/><circle cx="28" cy="12" r="4" fill="#7fb0e0"/></svg>
+        Tabaquillo Azul
+      </a>
+      <p>Cabañas en Villa Yacanto, valle de Calamuchita, Córdoba. Abierto todo el año.</p>
+    </div>
+    <ul>
+      <li>WhatsApp: <a href="#demo" data-demo="WhatsApp" target="_blank" rel="noopener">3546 000-0000</a></li>
+      <li>Instagram: <a href="#demo" data-demo="Instagram" target="_blank" rel="noopener">@cuenta.de.ejemplo</a></li>
+      <li>Atendemos consultas de 9 a 21</li>
+    </ul>
+  </div>
+</footer>
+
+<a class="wa-float" href="#demo" data-demo="WhatsApp" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script>
+/* Motor de desplazamiento · sin librerías.
+   Lee clases y atributos data-* de la página; las animaciones las hace el CSS con
+   la variable --p (de 0 a 1), que este motor actualiza mientras se baja.
+   Uso normal: scripts/incrustar.py lo pega al final del <body>.
+   En React/Vue/Next: cargarlo con <script src="motor.js" data-manual> y llamar
+   window.Desplazamiento.init() al montar la página; init() devuelve la función para desmontar. */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const smooth = t => t * t * (3 - 2 * t);
+  const decimals = s => ((s || '').split('.')[1] || '').length;
+
+  function init(root = document) {
+    const $$ = s => [...root.querySelectorAll(s)];
+    const lang = document.documentElement.lang || 'es';
+    const pins = $$('.fx-pin');
+    const tracks = pins.filter(s => s.querySelector('.fx-track'));
+    const views = $$('.fx-view');
+    const stacks = $$('.fx-stack');
+    document.documentElement.classList.add('fx-ready');
+
+    // Texto que se enciende: cada palabra en un <span class="w"> con su índice.
+    $$('[data-words]').forEach(el => {
+      if (el.querySelector('.w')) return;
+      const ws = el.textContent.trim().split(/\s+/);
+      el.textContent = '';
+      ws.forEach((w, i) => {
+        const s = document.createElement('span');
+        s.className = 'w';
+        s.style.setProperty('--i', i);
+        s.textContent = w;
+        el.append(s, ' ');
+      });
+      el.style.setProperty('--n', ws.length);
+    });
+
+    stacks.forEach(list => [...list.children].forEach((c, i) => c.style.setProperty('--i', i)));
+
+    // Secuencia de fotos en un <canvas data-frames>.
+    const seqs = $$('canvas[data-frames]').map(cv => {
+      const n = +cv.dataset.frames, pad = +(cv.dataset.pad || 0), start = +(cv.dataset.start || 0);
+      const s = { cv, n, sec: cv.closest('.fx-pin'), a: +(cv.dataset.a || 0), b: +(cv.dataset.b || 1), cover: cv.dataset.fit === 'cover', last: -1 };
+      s.imgs = Array.from({ length: n }, (_, i) => {
+        const im = new Image();
+        im.onload = () => { s.last = -1; draw(s); };
+        im.src = cv.dataset.src.replace('{i}', String(i + start).padStart(pad, '0'));
+        return im;
+      });
+      return s;
+    });
+
+    function draw(s) {
+      const cv = s.cv, dpr = Math.min(2, devicePixelRatio || 1);
+      const W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
+      if (!W || !H) return;
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; s.last = -1; }
+      const p = s.sec ? s.sec._p || 0 : 0;
+      const want = Math.round(clamp((p - s.a) / Math.max(1e-6, s.b - s.a), 0, 1) * (s.n - 1));
+      let i = -1;
+      for (let d = 0; d < s.n && i < 0; d++) {
+        if (want - d >= 0 && s.imgs[want - d].naturalWidth) i = want - d;
+        else if (want + d < s.n && s.imgs[want + d].naturalWidth) i = want + d;
+      }
+      if (i < 0 || i === s.last) return;
+      s.last = i;
+      const im = s.imgs[i], ctx = cv.getContext('2d');
+      const r = (s.cover ? Math.max : Math.min)(W / im.naturalWidth, H / im.naturalHeight);
+      const w = im.naturalWidth * r, h = im.naturalHeight * r;
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+    }
+
+    // Galería de costado: la sección mide lo que tiene que correr la pista.
+    function size() {
+      tracks.forEach(sec => {
+        const tr = sec.querySelector('.fx-track'), st = sec.querySelector('.fx-stick') || sec;
+        sec._dist = reduce ? 0 : Math.max(0, Math.max(tr.offsetWidth, tr.scrollWidth) - st.clientWidth);
+        if (!reduce) sec.style.height = `calc(100svh + ${sec._dist}px)`;
+        sec._p = undefined;
+      });
+    }
+
+    function update() {
+      const vh = innerHeight;
+      pins.forEach(sec => {
+        const r = sec.getBoundingClientRect();
+        const p = reduce ? +(sec.dataset.rest || 1) : clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+        if (sec._p === p) return;
+        sec._p = p;
+        sec.style.setProperty('--p', p.toFixed(4));
+        sec.style.setProperty('--pe', smooth(p).toFixed(4));
+        if (sec._dist) sec.style.setProperty('--x', `${(-p * sec._dist).toFixed(1)}px`);
+      });
+      views.forEach(el => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--v', (reduce ? 0.5 : clamp((vh - r.top) / (vh + r.height), 0, 1)).toFixed(4));
+      });
+      stacks.forEach(list => {
+        const cards = [...list.children];
+        cards.forEach((c, i) => {
+          const next = cards[i + 1];
+          let v = 0;
+          if (next && !reduce) {
+            const top = c.getBoundingClientRect().top, h = c.offsetHeight;
+            v = clamp((top + h - next.getBoundingClientRect().top) / Math.max(1, h - 22), 0, 1);
+          }
+          c.style.setProperty('--c', v.toFixed(3));
+        });
+      });
+      seqs.forEach(draw);
+    }
+
+    // Aparición al entrar y números que cuentan.
+    const fmt = (v, d) => v.toLocaleString(lang, { minimumFractionDigits: d, maximumFractionDigits: d });
+    function count(el) {
+      const to = parseFloat(el.dataset.count), d = decimals(el.dataset.count);
+      if (reduce) { el.textContent = fmt(to, d); return; }
+      const t0 = performance.now(), D = +(el.dataset.ms || 1400);
+      const f = now => {
+        const t = clamp((now - t0) / D, 0, 1);
+        el.textContent = fmt(to * (1 - Math.pow(1 - t, 3)), d);
+        if (t < 1) requestAnimationFrame(f);
+      };
+      requestAnimationFrame(f);
+    }
+    if (!reduce) $$('[data-count]').forEach(el => (el.textContent = fmt(0, decimals(el.dataset.count))));
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      el.classList.add('is-in');
+      (el.matches('[data-count]') ? [el] : [...el.querySelectorAll('[data-count]')]).forEach(count);
+      io.unobserve(el);
+    }), { rootMargin: '0px 0px -12% 0px' });
+    $$('.fx-in, [data-count]').filter(el => el.matches('.fx-in') || !el.closest('.fx-in')).forEach(el => io.observe(el));
+
+    let queued = false;
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; update(); });
+    };
+    const onResize = () => { size(); seqs.forEach(s => (s.last = -1)); onScroll(); };
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    addEventListener('resize', onResize);
+    const ro = new ResizeObserver(onResize);
+    tracks.forEach(sec => ro.observe(sec.querySelector('.fx-track')));
+    if (document.fonts) document.fonts.ready.then(onResize);
+    size();
+    update();
+    return () => {
+      document.removeEventListener('scroll', onScroll, { capture: true });
+      removeEventListener('resize', onResize);
+      ro.disconnect();
+      io.disconnect();
+    };
+  }
+
+  window.Desplazamiento = { init };
+  const me = document.currentScript;
+  if (!(me && me.hasAttribute('data-manual'))) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init(), { once: true });
+    else init();
+  }
+})();
+</script>
+<script>
+/* Carrusel "Qué hacer cerca": se desliza solo con el dedo o el trackpad; las flechas y la barra acompañan */
+(() => {
+  const rail = document.querySelector('.rail'), bar = document.querySelector('.rail-bar');
+  const [prev, next] = document.querySelectorAll('.arrows button');
+  const step = () => rail.querySelector('.spot').offsetWidth + 18;
+  const sync = () => {
+    const max = rail.scrollWidth - rail.clientWidth, r = max > 0 ? rail.scrollLeft / max : 0;
+    bar.style.setProperty('--rp', r.toFixed(3));
+    prev.disabled = rail.scrollLeft < 4; next.disabled = rail.scrollLeft > max - 4;
+  };
+  [prev, next].forEach(b => b.addEventListener('click', () => rail.scrollBy({left: step() * +b.dataset.dir, behavior: 'smooth'})));
+  rail.addEventListener('scroll', sync, {passive: true});
+  addEventListener('resize', sync);
+  sync();
+})();
+
+/* Formulario: arma el mensaje y abre WhatsApp. No manda nada a ningún servidor. */
+(() => {
+  const f = document.querySelector('form[data-wa]'), err = document.getElementById('f-err');
+  const hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+  f.llegada.min = f.salida.min = hoy.toISOString().slice(0, 10);
+  f.llegada.addEventListener('change', () => { f.salida.min = f.llegada.value; });
+  const fecha = v => v.split('-').reverse().join('/');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!f.llegada.value || !f.salida.value) { err.textContent = 'Elegí la fecha de llegada y la de salida.'; return; }
+    if (f.salida.value <= f.llegada.value) { err.textContent = 'La salida tiene que ser después de la llegada.'; return; }
+    err.textContent = '';
+    const noches = Math.round((new Date(f.salida.value) - new Date(f.llegada.value)) / 864e5);
+    const msg = `Hola${f.nombre.value.trim() ? ', soy ' + f.nombre.value.trim() : ''}. Quiero consultar disponibilidad del ${fecha(f.llegada.value)} al ${fecha(f.salida.value)} (${noches} noche${noches > 1 ? 's' : ''}), para ${f.personas.value} persona${f.personas.value > 1 ? 's' : ''}` +
+      (f.cabana.value ? `, en la cabaña ${f.cabana.value}.` : '.');
+    if (!f.dataset.wa) return;
+    window.open(`https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  });
+})();
+</script>
+
+<div id="demo-toast" role="status" aria-live="polite" style="all:initial;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(92vw,420px);padding:12px 16px;border-radius:12px;background:#141414;color:#fff;font:500 15px/1.4 -apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s;z-index:2147483001"></div>
+<script>
+/* Demo: los botones de contacto muestran un aviso en vez de llevar a datos que pueden ser de alguien real. */
+(() => {
+  const toast = document.getElementById('demo-toast');
+  let t;
+  const show = que => {
+    toast.textContent = 'Es una demo: en la web real, este botón abre ' + que + '.';
+    toast.style.opacity = '1';
+    clearTimeout(t);
+    t = setTimeout(() => (toast.style.opacity = '0'), 2600);
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-demo]');
+    if (a) { e.preventDefault(); e.stopImmediatePropagation(); show(a.dataset.demo); }
+  }, true);
+  document.addEventListener('submit', e => {
+    e.preventDefault(); e.stopImmediatePropagation(); show('WhatsApp con el mensaje armado');
+  }, true);
+})();
+</script>
+</body>
+</html>
