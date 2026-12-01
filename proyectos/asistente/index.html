@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Asistente de WhatsApp · demo</title>
+<meta name="description" content="Probá un asistente que contesta solo: precios, horarios, turnos y pase a una persona. Negocio de práctica.">
+<meta name="theme-color" content="#0f7a5c">
+<style>
+/* Demo del asistente para el celular: el mismo motor del simulador, corriendo en el navegador con la IA de práctica (reglas, gratis). Sin servidor, sin claves, nada sale del teléfono. */
+:root{
+  --fondo:#ece5db; --panel:#ffffff; --tinta:#1d2420; --suave:#5d6a63; --linea:#dedad1;
+  --marca:#0f7a5c; --marca-tinta:#ffffff; --mio:#d8f5d0; --suyo:#ffffff;
+  --aviso:#7a5a00; --aviso-fondo:#fbf3d0; --alerta:#a3401a; --alerta-fondo:#fbe9df;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --fondo:#0f1412; --panel:#1b211e; --tinta:#e8ece9; --suave:#9aa8a0; --linea:#2c3531;
+  --marca:#3fc79b; --marca-tinta:#0b1d16; --mio:#1f5a45; --suyo:#262e2a;
+  --aviso:#e6c65a; --aviso-fondo:#3a3215; --alerta:#ff9a6b; --alerta-fondo:#3a2218; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --fondo:#0f1412; --panel:#1b211e; --tinta:#e8ece9; --suave:#9aa8a0; --linea:#2c3531;
+  --marca:#3fc79b; --marca-tinta:#0b1d16; --mio:#1f5a45; --suyo:#262e2a;
+  --aviso:#e6c65a; --aviso-fondo:#3a3215; --alerta:#ff9a6b; --alerta-fondo:#3a2218; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--fondo);color:var(--tinta);font:16px/1.42 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--marca);outline-offset:2px}
+.aviso-demo{flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center;padding:8px 16px;background:#141414;color:#fff;font-size:13px;text-align:center}
+.aviso-demo a{color:#fff;font-weight:700;text-underline-offset:3px}
+.cab{flex:none;background:var(--marca);color:var(--marca-tinta);padding:10px 12px 10px 16px;display:flex;gap:10px;align-items:center}
+.avatar{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-weight:800;flex:none}
+.cab .nombre{flex:1;min-width:0}
+.cab b{display:block;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cab span{font-size:13px;opacity:.88}
+.cab button{flex:none;border:1px solid currentColor;background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px}
+/* Selector de rubro: chico, arriba del chat. */
+.rubros{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--linea);font-size:14px;color:var(--suave)}
+.rubros label{flex:none}
+.rubros select{flex:1;min-width:0;min-height:40px;border:1px solid var(--linea);border-radius:999px;padding:6px 12px;background:var(--fondo);color:var(--tinta);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+#chat{flex:1;overflow-y:auto;padding:14px 12px 10px;display:flex;flex-direction:column;gap:7px;overscroll-behavior:contain}
+.msg{max-width:86%;padding:8px 11px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 0 rgba(0,0,0,.08);font-size:15.5px}
+.msg.cliente{align-self:flex-end;background:var(--mio);border-bottom-right-radius:4px}
+.msg.negocio{align-self:flex-start;background:var(--suyo);border-bottom-left-radius:4px}
+.msg .ops{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.msg .ops button{border:1px solid var(--marca);color:var(--marca);background:transparent;border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.nota{align-self:center;max-width:94%;font-size:13px;color:var(--suave);background:var(--panel);border:1px dashed var(--linea);border-radius:12px;padding:6px 12px;text-align:center}
+.duenio{align-self:stretch;font-size:14px;border-radius:12px;padding:8px 12px;background:var(--aviso-fondo);color:var(--aviso);border:1px solid color-mix(in srgb,var(--aviso) 30%,transparent)}
+.duenio.urgente{background:var(--alerta-fondo);color:var(--alerta);border-color:color-mix(in srgb,var(--alerta) 30%,transparent)}
+.duenio b{display:block;word-spacing:2px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.escribiendo{align-self:flex-start;background:var(--suyo);border-radius:12px;padding:8px 14px;color:var(--suave);font-size:14px}
+.atajos{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-top:1px solid var(--linea);background:var(--panel);scrollbar-width:none}
+.atajos::-webkit-scrollbar{display:none}
+.atajos button{white-space:nowrap;border:1px solid var(--linea);background:var(--fondo);border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;min-height:38px}
+.atajos button.prin{background:var(--marca);color:var(--marca-tinta);border-color:var(--marca);font-weight:600}
+form{flex:none;display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--linea)}
+form input{flex:1;min-width:0;border:1px solid var(--linea);border-radius:999px;padding:10px 15px;background:var(--fondo);font-size:16px}
+form button{border:0;border-radius:999px;width:46px;height:46px;cursor:pointer;background:var(--marca);color:var(--marca-tinta);font-size:18px;font-weight:700;flex:none}
+@media (min-width:700px){
+  body{align-items:center;padding:16px 0}
+  .aviso-demo{width:100%;margin-top:-16px}
+  .marco{width:420px;flex:1;display:flex;flex-direction:column;min-height:0;border:1px solid var(--linea);border-radius:22px;overflow:hidden;margin-top:16px;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+}
+.marco{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="aviso-demo" role="note"><span>Práctica de Alejo Slek: negocio y datos ficticios.</span><a href="../../">← Volver</a></div>
+<div class="marco">
+  <header class="cab">
+    <div class="avatar" id="avatar" aria-hidden="true">M</div>
+    <div class="nombre"><b id="negocio">Veterinaria Mandarina</b><span>asistente automático</span></div>
+    <button type="button" id="ejemplo" aria-label="Ver una charla de ejemplo">▶ Ejemplo</button>
+  </header>
+  <div class="rubros"><label for="rubro">Probalo con un negocio de</label><select id="rubro"></select></div>
+  <main id="chat" aria-live="polite" aria-label="Conversación"></main>
+  <div class="atajos" id="atajos" aria-label="Mensajes para probar"></div>
+  <form id="form" autocomplete="off">
+    <input type="text" id="texto" placeholder="Escribí como si fueras un cliente…" aria-label="Mensaje" enterkeyhint="send">
+    <button type="submit" aria-label="Enviar">➤</button>
+  </form>
+</div>
+
+<script type="module">
+import { atender, crearGasto } from './motor/atender.js';
+import { armarDatos } from './motor/planilla.js';
+import { crearMemoria } from './motor/almacen/memoria.js';
+import { crearIA } from './motor/ia/index.js';
+import { crearAgendaPractica } from './motor/agenda-practica.js';
+import { partesAR, fechaLinda } from './motor/texto.js';
+import { DEMOS } from './datos.js';
+
+const $ = (id) => document.getElementById(id);
+const chat = $('chat');
+const ahora = () => new Date();
+// Cada rubro trae su planilla de práctica, sus atajos y su charla de ejemplo (los arma herramientas/armar-asistente.mjs).
+// Se elige con el selector o con ?rubro=barberia en la dirección. Sin rubro: la veterinaria, como siempre.
+const pedido = new URLSearchParams(location.search).get('rubro');
+let clave = Object.hasOwn(DEMOS, pedido ?? '') ? pedido : 'veterinaria';
+let R, datos, errores, config;
+const ia = await crearIA();
+let s, ocupado = false, cuenta = 0, reproduciendo = false;
+
+function elegirRubro(k) {
+  clave = k; R = DEMOS[k];
+  ({ datos, errores } = armarDatos(R.hojas, { anio: Number(partesAR(ahora()).iso.slice(0, 4)) }));
+  config = { ...R.config, nivel: 3, turnos: { ...R.config.turnos, activo: true } };
+  $('negocio').textContent = datos.negocio?.nombre ?? R.etiqueta;
+  $('avatar').textContent = R.letra;
+  $('rubro').value = k;
+  $('atajos').textContent = '';
+  R.atajos.forEach((t, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (i === 0) b.className = 'prin'; b.onclick = () => enviar({ texto: t }); $('atajos').appendChild(b); });
+  const reiniciar = document.createElement('button'); reiniciar.type = 'button'; reiniciar.textContent = '↺ Empezar de nuevo'; reiniciar.onclick = () => { if (!reproduciendo) nuevaSesion(); }; $('atajos').appendChild(reiniciar);
+  $('atajos').scrollLeft = 0;
+  nuevaSesion();
+}
+
+function nuevaSesion() {
+  s = { almacen: crearMemoria(), agenda: crearAgendaPractica() };
+  chat.textContent = '';
+  nota('Probá escribir como un cliente. Contesta con los datos de la planilla del negocio: precios, horarios, zonas y turnos.');
+}
+
+function burbuja(clase, texto, botones) {
+  const d = document.createElement('div'); d.className = 'msg ' + clase;
+  // *negrita* como en WhatsApp, sin interpretar HTML: todo entra como texto
+  String(texto).split(/(\*[^*\n]+\*)/g).forEach((parte) => {
+    if (/^\*[^*\n]+\*$/.test(parte)) { const b = document.createElement('b'); b.textContent = parte.slice(1, -1); d.appendChild(b); }
+    else d.appendChild(document.createTextNode(parte));
+  });
+  if (botones?.length) {
+    const ops = document.createElement('div'); ops.className = 'ops';
+    botones.forEach((b) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = b.titulo; x.onclick = () => enviar({ tipo: 'boton', boton: b.id, texto: b.titulo }); ops.appendChild(x); });
+    d.appendChild(ops);
+  }
+  sumar(d);
+  return d;
+}
+function nota(texto) { const d = document.createElement('div'); d.className = 'nota'; d.textContent = texto; sumar(d); }
+function alDuenio(ev) {
+  let t;
+  if (ev.tipo === 'derivacion') t = ev.motivo;
+  else if (ev.tipo === 'turno') t = `Turno nuevo: ${ev.servicio}, ${fechaLinda(ev.fecha)} a las ${ev.hora}, a nombre de ${ev.nombre}${ev.a_confirmar ? ' (para confirmar)' : ''}.`;
+  else if (ev.tipo === 'baja') t = 'Esta persona pidió no recibir más mensajes.';
+  else if (ev.tipo === 'borrado') t = 'Se borró la conversación guardada, como pidió la persona.';
+  else return;
+  const d = document.createElement('div'); d.className = 'duenio' + (ev.urgente ? ' urgente' : '');
+  const b = document.createElement('b'); b.textContent = (ev.urgente ? '🚨 ' : '📲 ') + R.avisa;
+  d.append(b, document.createTextNode(t));
+  sumar(d);
+}
+function sumar(el) { chat.appendChild(el); chat.scrollTo({ top: chat.scrollHeight, behavior: rapido || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+const rapido = new URLSearchParams(location.search).has('captura'); // para sacar capturas: sin pausas
+const esperar = (ms) => new Promise((r) => setTimeout(r, rapido ? 0 : ms));
+
+async function enviar(m) {
+  const visible = String(m.texto ?? '').trim();
+  if (!visible || ocupado) return;
+  ocupado = true;
+  burbuja('cliente', visible);
+  const escr = document.createElement('div'); escr.className = 'escribiendo'; escr.textContent = 'escribiendo…';
+  try {
+    if (errores.length) { nota('La planilla tiene errores: el asistente no se activa.'); return; }
+    await esperar(350); sumar(escr);
+    const msj = { id: 'demo-' + (++cuenta), canal: 'whatsapp', de: '5490000000000', nombre: 'Cliente de prueba', tipo: m.tipo ?? 'texto', texto: visible.slice(0, 2000), boton: m.boton };
+    const momento = ahora();
+    const gasto = crearGasto({ almacen: s.almacen, configIA: config.ia, ahora: momento });
+    const r = await atender({ config, datos, almacen: s.almacen, mensaje: msj, ahora: momento, servicios: { ia, gasto, agenda: s.agenda, transcribir: null } });
+    await esperar(500);
+    escr.remove();
+    for (const x of r.respuestas ?? []) { burbuja('negocio', x.texto, x.botones); await esperar(250); }
+    for (const ev of r.eventos ?? []) alDuenio(ev);
+    if (!(r.respuestas ?? []).length) nota('No contestó: la conversación ya está con una persona.');
+  } catch (e) {
+    escr.remove();
+    nota('Algo falló en la demo. Tocá «Empezar de nuevo».');
+  } finally { ocupado = false; }
+}
+
+async function charlaDeEjemplo() {
+  if (reproduciendo) return;
+  reproduciendo = true; $('ejemplo').disabled = true; $('rubro').disabled = true;
+  nuevaSesion();
+  for (const paso of R.ejemplo) {
+    if (paso.startsWith('#')) { // '#' = tocar ese botón de la última respuesta
+      const t = paso.slice(1);
+      const b = [...chat.querySelectorAll('.ops button')].reverse().find((x) => x.textContent === t);
+      await esperar(900);
+      if (b) b.click(); else await enviar({ texto: t });
+    } else { await esperar(900); await enviar({ texto: paso }); }
+    while (ocupado) await esperar(100);
+  }
+  nota('Ahora probá vos: escribí lo que quieras o tocá un mensaje de abajo.');
+  reproduciendo = false; $('ejemplo').disabled = false; $('rubro').disabled = false;
+}
+
+for (const [k, d] of Object.entries(DEMOS)) { const o = document.createElement('option'); o.value = k; o.textContent = d.etiqueta; $('rubro').appendChild(o); }
+$('rubro').onchange = () => {
+  if (reproduciendo || ocupado) { $('rubro').value = clave; return; }
+  const u = new URL(location.href); u.searchParams.set('rubro', $('rubro').value); history.replaceState(null, '', u);
+  elegirRubro($('rubro').value);
+};
+$('form').onsubmit = (e) => { e.preventDefault(); const t = $('texto').value; $('texto').value = ''; enviar({ texto: t }); };
+$('ejemplo').onclick = charlaDeEjemplo;
+elegirRubro(clave);
+if (rapido || new URLSearchParams(location.search).has('ejemplo')) charlaDeEjemplo();
+</script>
+</body>
+</html>
