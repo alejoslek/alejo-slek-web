@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Umbral Propiedades · Inmobiliaria en Córdoba</title>
+<meta name="description" content="Inmobiliaria en Córdoba: departamentos y casas en alquiler y venta en Nueva Córdoba, General Paz, Cerro de las Rosas y más. Tasación sin cargo. Consultá por WhatsApp.">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Cpath d='M9 27V15a7 7 0 0 1 14 0v12' fill='none' stroke='%23e07a5f' stroke-width='3.5'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Umbral Propiedades · Inmobiliaria en Córdoba">
+<meta property="og:description" content="Alquileres y ventas en Córdoba capital. Tasación sin cargo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Identidad · Umbral Propiedades (inmobiliaria, Córdoba capital)
+   Personalidad: confiable, moderna y concreta · gente que busca alquilar o comprar en Córdoba y dueños que quieren tasar, casi siempre desde el celular
+   Marca: #14213d (azul noche) · detalle #c8553d (ladrillo, el de las casas cordobesas) · base clara y blanca
+   Letra: Sora (títulos) + Manrope (texto y datos)
+   Firma: el arco de la puerta (el umbral) en las fotos de las propiedades y en el logo
+   Tono: de vos, claro, con los números a la vista: precio, metros, ambientes */
+:root{
+  --bg:#fbfbfc; --surface:#f0f1f5; --fg:#14182a; --muted:#5d6377; --line:#dfe1e8;
+  --accent:#14213d; --accent-fg:#ffffff; --accent-text:#24386a;
+  --ink:#14213d; --ink-fg:#f2f4fa; --ink-muted:#aeb8d2;
+  --brick:#c8553d; --brick-text:#a8402a; --brick-soft:#f7e2dc;
+  --font:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-display:"Sora",var(--font);
+  --gutter:clamp(16px,4vw,40px);
+  --wrap:1200px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e111b; --surface:#171b29; --fg:#eceef5; --muted:#a2a8bc; --line:#282d3f;
+  --accent:#e07a5f; --accent-fg:#1d0a04; --accent-text:#f0a08a;
+  --ink:#0a0d17; --brick-text:#f0a08a; --brick-soft:#3a1e17;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e111b; --surface:#171b29; --fg:#eceef5; --muted:#a2a8bc; --line:#282d3f;
+  --accent:#e07a5f; --accent-fg:#1d0a04; --accent-text:#f0a08a;
+  --ink:#0a0d17; --brick-text:#f0a08a; --brick-soft:#3a1e17;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+img,svg{display:block;max-width:100%}
+a{color:var(--accent-text)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--fg);color:var(--bg);padding:10px 14px;border-radius:8px}
+.skip:focus{left:8px}
+
+/* Motor de desplazamiento · núcleo. Los estilos de cada efecto se suman aparte (references/efectos.md). */
+.fx-pin{--p:0;--pe:0;position:relative;height:var(--len,250vh)}
+.fx-stick{position:sticky;top:var(--fx-top,0px);height:calc(100vh - var(--fx-top,0px));height:calc(100svh - var(--fx-top,0px));overflow:hidden}
+.fx-track{display:flex;width:max-content;transform:translateX(var(--x,0px));will-change:transform}
+.fx-stack>*{position:sticky;top:calc(var(--fx-stack-top,14vh) + var(--i,0) * 22px);transform-origin:50% 0;transform:scale(calc(1 - var(--c,0) * .08));filter:brightness(calc(1 - var(--c,0) * .4))}
+.fx-ready .fx-in{opacity:0;transform:translateY(40px);transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.fx-ready .fx-in.is-in{opacity:1;transform:none}
+[data-words] .w{opacity:clamp(.14,calc((var(--p,1) * 1.25 * var(--n) - var(--i)) / 3),1)}
+canvas[data-frames]{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){
+  .fx-pin{height:auto!important}
+  .fx-stick{position:relative;top:auto;height:auto;min-height:100svh}
+  .fx-track{transform:none;width:auto;overflow-x:auto}
+  .fx-stack>*{position:relative;top:auto}
+  .fx-ready .fx-in{opacity:1;transform:none;transition:none}
+}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:12px;border:0;
+  background:var(--accent);color:var(--accent-fg);font:600 16.5px/1 var(--font-display);text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-brick{background:var(--brick);color:#fff}
+.btn-line{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line)}
+
+/* Barra */
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font:700 19px/1 var(--font-display);letter-spacing:-.02em}
+.brand svg{width:32px;height:32px}
+.brand small{display:block;font:500 12px/1.2 var(--font);color:var(--muted);letter-spacing:0}
+.bar nav{display:flex;align-items:center;gap:4px}
+.bar nav a:not(.btn){color:var(--fg);text-decoration:none;font-weight:600;font-size:15.5px;padding:8px 12px;border-radius:8px}
+.bar nav a:not(.btn):hover{background:var(--surface)}
+.bar nav .btn{min-height:42px;padding:0 16px;font-size:14.5px;margin-left:4px}
+@media (max-width:820px){.bar nav a:not(.btn){display:none}}
+
+/* Portada con buscador */
+.hero{background:var(--ink);color:var(--ink-fg);padding:clamp(48px,9vh,100px) 0 0;position:relative;z-index:2}
+.hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+@media (max-width:600px){.card .pic{aspect-ratio:4/3;border-radius:200px 200px 18px 18px}}
+.hero-arch{position:absolute;right:-6vw;top:-10vh;width:min(44vw,560px);aspect-ratio:3/4;border-radius:999px 999px 0 0;border:clamp(18px,3vw,36px) solid color-mix(in srgb,var(--brick) 85%,transparent);opacity:.9;transform:translateY(calc((var(--v,.5) - .5) * 10vh))}
+@media (max-width:700px){.hero-arch{width:40vw;right:-16vw;top:-150px;opacity:.35;transform:none}}
+.hero h1{position:relative;font:700 clamp(36px,5.6vw,72px)/1.04 var(--font-display);letter-spacing:-.04em;max-width:15ch}
+.hero h1 span{color:#f0a08a}
+.hero-sub{position:relative;margin-top:18px;max-width:46ch;color:var(--ink-muted);font-size:clamp(17px,1.5vw,19px)}
+.search{position:relative;margin-top:34px;transform:translateY(50%);display:grid;grid-template-columns:auto 1fr 1fr auto;gap:10px;align-items:end;padding:14px;border-radius:20px;background:var(--bg);color:var(--fg);box-shadow:0 30px 60px -30px rgba(10,15,35,.55)}
+.seg{display:flex;padding:4px;border-radius:12px;background:var(--surface)}
+.seg button{min-height:46px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:700 15.5px var(--font);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--bg);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.search .field{display:grid;gap:4px}
+.search label{font-size:13px;font-weight:700;color:var(--muted);padding-left:4px}
+select,input{width:100%;min-height:52px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font:500 16.5px var(--font)}
+select:focus,input:focus{outline:none;border-color:var(--brick);box-shadow:0 0 0 3px var(--brick-soft)}
+.search .btn{min-height:52px}
+@media (max-width:860px){.search{grid-template-columns:1fr 1fr;margin-top:26px;transform:translateY(28px)}.seg{grid-column:1/-1}.seg button{flex:1}.search .btn{grid-column:1/-1}}
+@media (max-width:420px){.search{grid-template-columns:1fr}}
+
+/* Listado */
+.list{padding:clamp(96px,14vh,140px) 0 clamp(64px,10vh,110px)}
+@media (max-width:860px){.list{padding-top:76px}}
+
+.list-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;margin-bottom:24px}
+.list-head h2{font:700 clamp(26px,3vw,36px)/1.1 var(--font-display);letter-spacing:-.03em}
+.list-head p{color:var(--muted);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:clamp(16px,2vw,24px)}
+.card{display:flex;flex-direction:column;gap:12px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.card .pic{position:relative;aspect-ratio:4/3.4;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--surface);transition:border-radius .35s}
+.card:hover .pic,.card:focus-visible .pic{border-radius:120px 120px 18px 18px}
+.card .pic svg{width:100%;height:100%}
+.badge{position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:999px;background:var(--bg);color:var(--fg);font:700 13.5px var(--font)}
+.badge.venta{background:var(--brick);color:#fff}
+.card .price{font:700 22px/1.1 var(--font-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.card .price small{font:500 14.5px var(--font);color:var(--muted);letter-spacing:0}
+.card h3{font:600 17px/1.35 var(--font);color:var(--fg)}
+.card .where{color:var(--muted);font-size:15.5px;margin-top:-6px}
+.specs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--muted);padding-top:10px;border-top:1px solid var(--line)}
+.specs span{display:inline-flex;align-items:center;gap:6px}
+.specs svg{width:17px;height:17px}
+.empty{grid-column:1/-1;padding:28px;border-radius:16px;background:var(--surface);color:var(--muted)}
+.list-note{margin-top:26px;color:var(--muted);font-size:15px}
+
+/* Ficha (diálogo) */
+dialog{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:22px;background:var(--bg);color:var(--fg);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(10,14,28,.6);backdrop-filter:blur(3px)}
+.d-pic{aspect-ratio:16/8;background:var(--surface)}
+.d-pic svg{width:100%;height:100%}
+.d-body{padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+.d-body h3{font:700 clamp(22px,3vw,30px)/1.15 var(--font-display);letter-spacing:-.03em}
+.d-body .price{font:700 26px var(--font-display)}
+.d-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.d-specs div{padding:12px;border-radius:12px;background:var(--surface)}
+.d-specs dt{font-size:13px;color:var(--muted);font-weight:600}
+.d-specs dd{font:700 18px var(--font-display)}
+.d-acts{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:520px){.d-acts .btn{flex:1 1 100%;padding:0 16px;font-size:16px;white-space:nowrap}}
+.d-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--fg);font-size:24px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.d-ref{color:var(--muted);font-size:14.5px}
+@media (max-width:520px){.d-specs{grid-template-columns:1fr 1fr}}
+
+/* Servicios */
+.sec{padding:clamp(64px,11vh,120px) 0}
+.sec-head{display:grid;gap:12px;margin-bottom:clamp(28px,5vh,48px);max-width:50ch}
+.sec h2.big{font:700 clamp(30px,4.2vw,52px)/1.06 var(--font-display);letter-spacing:-.04em}
+.sec-head p{color:var(--muted)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{padding:28px 24px;border-radius:18px;background:var(--surface);display:grid;gap:10px;align-content:start}
+.svc .ic{width:52px;height:60px;border-radius:999px 999px 8px 8px;background:var(--brick-soft);color:var(--brick-text);display:grid;place-items:center}
+.svc .ic svg{width:26px;height:26px;margin-top:6px}
+.svc h3{font:700 20px/1.25 var(--font-display);letter-spacing:-.02em}
+.svc p{color:var(--muted);font-size:16.5px}
+@media (max-width:860px){.services{grid-template-columns:1fr}}
+
+/* Requisitos */
+.req{background:var(--ink);color:var(--ink-fg)}
+.req .sec-head p{color:var(--ink-muted)}
+.req-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px)}
+.checks{display:grid;gap:0;border-top:1px solid color-mix(in srgb,var(--ink-fg) 20%,transparent)}
+.checks li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--ink-fg) 20%,transparent)}
+.checks svg{width:24px;height:24px;color:#f0a08a;margin-top:2px}
+.checks b{display:block}
+.checks span span{color:var(--ink-muted);font-size:16px}
+.req h3{font:600 20px var(--font-display);margin-bottom:12px}
+@media (max-width:860px){.req-grid{grid-template-columns:1fr}}
+
+/* Tasación */
+.appraise{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:clamp(20px,3vw,32px);border-radius:20px;border:1.5px solid var(--line)}
+.form .full{grid-column:1/-1}
+.form .field{display:grid;gap:6px}
+.form label{font-weight:700;font-size:15.5px}
+.form label small{font-weight:400;color:var(--muted)}
+.form .btn{grid-column:1/-1;width:100%;font-size:15.5px}
+.form-note{grid-column:1/-1;color:var(--muted);font-size:14.5px;text-align:center}
+.trust{display:grid;gap:14px;margin-top:8px}
+.trust li{display:flex;gap:12px;align-items:flex-start}
+.trust svg{width:22px;height:22px;color:var(--brick-text);flex:none;margin-top:3px}
+@media (max-width:860px){.appraise{grid-template-columns:1fr}}
+@media (max-width:440px){.form{grid-template-columns:1fr}}
+
+/* Pie */
+.foot{background:var(--ink);color:var(--ink-fg);padding:48px 0 40px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+.foot p,.foot li{color:var(--ink-muted);font-size:15.5px}
+.foot a{color:var(--ink-fg)}
+.foot ul{display:grid;gap:6px}
+.foot .brand{color:var(--ink-fg)}
+
+/* WhatsApp flotante */
+.wa-float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;
+  display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border-radius:999px;
+  background:#25d366;color:#06301a;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.35)}
+.wa-float svg{width:26px;height:26px}
+.wa-float:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+@media (max-width:600px){.wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.wa-float{padding:0 13px}}
+</style>
+</head>
+<body>
+<div id="demo-aviso" role="note" style="all:initial;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding:10px 16px;background:#141414;color:#fff;font:500 14px/1.4 -apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;position:relative;z-index:2147483000">
+  <span>Proyecto de práctica de Alejo Slek: el negocio y sus datos son ficticios.</span>
+  <a href="../../" style="color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px">← Volver</a>
+</div>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Umbral Propiedades, inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14213d"/><path d="M9 27V15a7 7 0 0 1 14 0v12" fill="none" stroke="#e07a5f" stroke-width="3.5"/></svg>
+      <span>Umbral<small>Propiedades</small></span>
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#propiedades">Propiedades</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#requisitos">Requisitos</a>
+      <a class="btn btn-brick" href="#tasar">Tasá tu propiedad</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="hero fx-view" aria-labelledby="titulo">
+    <div class="hero-bg" aria-hidden="true"><div class="hero-arch"></div></div>
+    <div class="wrap">
+      <h1 id="titulo">Tu próxima casa en Córdoba, <span>a un paso.</span></h1>
+      <p class="hero-sub">Alquileres y ventas en Nueva Córdoba, General Paz, Cerro de las Rosas y alrededores. Con ficha completa de cada propiedad, precio claro y alguien que te contesta.</p>
+      <div class="search" id="buscador" role="search" aria-label="Buscar propiedades">
+        <div class="seg" role="group" aria-label="Operación">
+          <button type="button" aria-pressed="true" data-op="">Todas</button>
+          <button type="button" aria-pressed="false" data-op="alquiler">Alquilar</button>
+          <button type="button" aria-pressed="false" data-op="venta">Comprar</button>
+        </div>
+        <div class="field"><label for="s-tipo">Tipo</label>
+          <select id="s-tipo"><option value="">Todos</option><option value="depto">Departamento</option><option value="casa">Casa o dúplex</option><option value="otro">Local o lote</option></select></div>
+        <div class="field"><label for="s-barrio">Barrio</label>
+          <select id="s-barrio"><option value="">Todos</option></select></div>
+        <button class="btn btn-brick" type="button" id="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="list" id="propiedades" aria-labelledby="t-prop">
+    <div class="wrap">
+      <div class="list-head">
+        <h2 id="t-prop">Propiedades disponibles</h2>
+        <p id="count" aria-live="polite"></p>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="list-note">Tocá una propiedad para ver la ficha. Las fotos son ilustraciones de ejemplo. Precios de octubre de 2026: los alquileres son por mes y no incluyen expensas.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="servicios" aria-labelledby="t-serv" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head fx-in">
+        <h2 class="big" id="t-serv">Si sos dueño, también te ayudamos</h2>
+        <p>Desde ponerle precio a tu propiedad hasta cobrarte el alquiler todos los meses.</p>
+      </div>
+      <ul class="services">
+        <li class="svc fx-in"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10l6-5 6 5v10M10 20v-5h4v5"/></svg></span><h3>Tasación sin cargo</h3><p>Vamos a ver la propiedad y te damos un valor por escrito, comparado con lo que se vende en tu zona.</p></li>
+        <li class="svc fx-in" style="--d:.08s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h3>Administración de alquileres</h3><p>Buscamos inquilino, armamos el contrato, cobramos y te transferimos cada mes.</p></li>
+        <li class="svc fx-in" style="--d:.16s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/></svg></span><h3>Venta acompañada</h3><p>Fotos, publicación en los portales, visitas y todo el trámite hasta la escritura.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec req" id="requisitos" aria-labelledby="t-req">
+    <div class="wrap">
+      <div class="sec-head fx-in">
+        <h2 class="big" id="t-req">Qué necesitás para alquilar</h2>
+        <p>Te lo decimos antes, así no perdés tiempo. Cada propietario puede pedir algo distinto: lo confirmamos en la ficha.</p>
+      </div>
+      <div class="req-grid">
+        <div class="fx-in">
+          <h3>Inquilino</h3>
+          <ul class="checks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>DNI</b><span>De todas las personas que firman.</span></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Ingresos demostrables</b><span>Recibos de sueldo o constancia de monotributo.</span></span></li>
+          </ul>
+        </div>
+        <div class="fx-in" style="--d:.1s">
+          <h3>Garantía</h3>
+          <ul class="checks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Garantía propietaria</b><span>Un inmueble en Córdoba a nombre de un familiar o conocido.</span></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>O seguro de caución</b><span>Si no tenés garantía, te ayudamos a sacarlo en el día.</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tasar" aria-labelledby="t-tasar">
+    <div class="wrap appraise">
+      <div>
+        <div class="sec-head fx-in">
+          <h2 class="big" id="t-tasar">¿Querés saber cuánto vale tu propiedad?</h2>
+          <p>Contanos lo básico y te escribimos para coordinar la visita. La tasación es sin cargo y sin compromiso.</p>
+        </div>
+        <ul class="trust fx-in">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>Trabajamos con corredores inmobiliarios matriculados en Córdoba.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Lunes a viernes de 9 a 18 y sábados de 10 a 13.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Oficina en Cerro de las Rosas, Córdoba.</span></li>
+        </ul>
+      </div>
+      <form class="form fx-in" data-wa="">
+        <div class="field"><label for="t-tipo">Qué es</label><select id="t-tipo" name="tipo"><option>Departamento</option><option>Casa</option><option>Dúplex</option><option>Local</option><option>Lote</option></select></div>
+        <div class="field"><label for="t-quiero">Querés</label><select id="t-quiero" name="quiero"><option>Venderla</option><option>Alquilarla</option><option>Sólo saber el valor</option></select></div>
+        <div class="field full"><label for="t-barrio">Barrio</label><input id="t-barrio" name="barrio" type="text" autocomplete="off" placeholder="Por ejemplo, General Paz"></div>
+        <div class="field full"><label for="t-nom">Tu nombre <small>(opcional)</small></label><input id="t-nom" name="nombre" type="text" autocomplete="given-name"></div>
+        <button class="btn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Pedir tasación por WhatsApp</button>
+        <p class="form-note">No guardamos nada. No pongas la dirección exacta: te la pedimos por chat.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<dialog id="ficha" aria-labelledby="d-title">
+  <button class="d-close" type="button" aria-label="Cerrar la ficha">×</button>
+  <div class="d-pic" id="d-pic"></div>
+  <div class="d-body">
+    <p class="d-ref" id="d-ref"></p>
+    <h3 id="d-title"></h3>
+    <p class="price" id="d-price"></p>
+    <dl class="d-specs" id="d-specs"></dl>
+    <p id="d-desc" style="color:var(--muted)"></p>
+    <div class="d-acts">
+      <a class="btn" id="d-wa" href="#demo" data-demo="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Consultar por esta propiedad</a>
+      <button class="btn btn-line" type="button" data-close>Seguir mirando</button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="foot">
+  <div class="wrap">
+    <div style="display:grid;gap:10px;max-width:36ch">
+      <a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1e2d52"/><path d="M9 27V15a7 7 0 0 1 14 0v12" fill="none" stroke="#e07a5f" stroke-width="3.5"/></svg><span>Umbral Propiedades</span></a>
+      <p>Inmobiliaria en Córdoba capital. Alquileres, ventas, tasaciones y administración.</p>
+    </div>
+    <ul>
+      <li>WhatsApp: <a href="#demo" data-demo="WhatsApp" target="_blank" rel="noopener">351 000-0000</a></li>
+      <li>Instagram: <a href="#demo" data-demo="Instagram" target="_blank" rel="noopener">@cuenta.de.ejemplo</a></li>
+      <li>Corredor responsable: matrícula 0000 (ejemplo)</li>
+    </ul>
+  </div>
+</footer>
+
+<a class="wa-float" href="#demo" data-demo="WhatsApp" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script>
+/* Motor de desplazamiento · sin librerías.
+   Lee clases y atributos data-* de la página; las animaciones las hace el CSS con
+   la variable --p (de 0 a 1), que este motor actualiza mientras se baja.
+   Uso normal: scripts/incrustar.py lo pega al final del <body>.
+   En React/Vue/Next: cargarlo con <script src="motor.js" data-manual> y llamar
+   window.Desplazamiento.init() al montar la página; init() devuelve la función para desmontar. */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const smooth = t => t * t * (3 - 2 * t);
+  const decimals = s => ((s || '').split('.')[1] || '').length;
+
+  function init(root = document) {
+    const $$ = s => [...root.querySelectorAll(s)];
+    const lang = document.documentElement.lang || 'es';
+    const pins = $$('.fx-pin');
+    const tracks = pins.filter(s => s.querySelector('.fx-track'));
+    const views = $$('.fx-view');
+    const stacks = $$('.fx-stack');
+    document.documentElement.classList.add('fx-ready');
+
+    // Texto que se enciende: cada palabra en un <span class="w"> con su índice.
+    $$('[data-words]').forEach(el => {
+      if (el.querySelector('.w')) return;
+      const ws = el.textContent.trim().split(/\s+/);
+      el.textContent = '';
+      ws.forEach((w, i) => {
+        const s = document.createElement('span');
+        s.className = 'w';
+        s.style.setProperty('--i', i);
+        s.textContent = w;
+        el.append(s, ' ');
+      });
+      el.style.setProperty('--n', ws.length);
+    });
+
+    stacks.forEach(list => [...list.children].forEach((c, i) => c.style.setProperty('--i', i)));
+
+    // Secuencia de fotos en un <canvas data-frames>.
+    const seqs = $$('canvas[data-frames]').map(cv => {
+      const n = +cv.dataset.frames, pad = +(cv.dataset.pad || 0), start = +(cv.dataset.start || 0);
+      const s = { cv, n, sec: cv.closest('.fx-pin'), a: +(cv.dataset.a || 0), b: +(cv.dataset.b || 1), cover: cv.dataset.fit === 'cover', last: -1 };
+      s.imgs = Array.from({ length: n }, (_, i) => {
+        const im = new Image();
+        im.onload = () => { s.last = -1; draw(s); };
+        im.src = cv.dataset.src.replace('{i}', String(i + start).padStart(pad, '0'));
+        return im;
+      });
+      return s;
+    });
+
+    function draw(s) {
+      const cv = s.cv, dpr = Math.min(2, devicePixelRatio || 1);
+      const W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
+      if (!W || !H) return;
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; s.last = -1; }
+      const p = s.sec ? s.sec._p || 0 : 0;
+      const want = Math.round(clamp((p - s.a) / Math.max(1e-6, s.b - s.a), 0, 1) * (s.n - 1));
+      let i = -1;
+      for (let d = 0; d < s.n && i < 0; d++) {
+        if (want - d >= 0 && s.imgs[want - d].naturalWidth) i = want - d;
+        else if (want + d < s.n && s.imgs[want + d].naturalWidth) i = want + d;
+      }
+      if (i < 0 || i === s.last) return;
+      s.last = i;
+      const im = s.imgs[i], ctx = cv.getContext('2d');
+      const r = (s.cover ? Math.max : Math.min)(W / im.naturalWidth, H / im.naturalHeight);
+      const w = im.naturalWidth * r, h = im.naturalHeight * r;
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+    }
+
+    // Galería de costado: la sección mide lo que tiene que correr la pista.
+    function size() {
+      tracks.forEach(sec => {
+        const tr = sec.querySelector('.fx-track'), st = sec.querySelector('.fx-stick') || sec;
+        sec._dist = reduce ? 0 : Math.max(0, Math.max(tr.offsetWidth, tr.scrollWidth) - st.clientWidth);
+        if (!reduce) sec.style.height = `calc(100svh + ${sec._dist}px)`;
+        sec._p = undefined;
+      });
+    }
+
+    function update() {
+      const vh = innerHeight;
+      pins.forEach(sec => {
+        const r = sec.getBoundingClientRect();
+        const p = reduce ? +(sec.dataset.rest || 1) : clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+        if (sec._p === p) return;
+        sec._p = p;
+        sec.style.setProperty('--p', p.toFixed(4));
+        sec.style.setProperty('--pe', smooth(p).toFixed(4));
+        if (sec._dist) sec.style.setProperty('--x', `${(-p * sec._dist).toFixed(1)}px`);
+      });
+      views.forEach(el => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--v', (reduce ? 0.5 : clamp((vh - r.top) / (vh + r.height), 0, 1)).toFixed(4));
+      });
+      stacks.forEach(list => {
+        const cards = [...list.children];
+        cards.forEach((c, i) => {
+          const next = cards[i + 1];
+          let v = 0;
+          if (next && !reduce) {
+            const top = c.getBoundingClientRect().top, h = c.offsetHeight;
+            v = clamp((top + h - next.getBoundingClientRect().top) / Math.max(1, h - 22), 0, 1);
+          }
+          c.style.setProperty('--c', v.toFixed(3));
+        });
+      });
+      seqs.forEach(draw);
+    }
+
+    // Aparición al entrar y números que cuentan.
+    const fmt = (v, d) => v.toLocaleString(lang, { minimumFractionDigits: d, maximumFractionDigits: d });
+    function count(el) {
+      const to = parseFloat(el.dataset.count), d = decimals(el.dataset.count);
+      if (reduce) { el.textContent = fmt(to, d); return; }
+      const t0 = performance.now(), D = +(el.dataset.ms || 1400);
+      const f = now => {
+        const t = clamp((now - t0) / D, 0, 1);
+        el.textContent = fmt(to * (1 - Math.pow(1 - t, 3)), d);
+        if (t < 1) requestAnimationFrame(f);
+      };
+      requestAnimationFrame(f);
+    }
+    if (!reduce) $$('[data-count]').forEach(el => (el.textContent = fmt(0, decimals(el.dataset.count))));
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      el.classList.add('is-in');
+      (el.matches('[data-count]') ? [el] : [...el.querySelectorAll('[data-count]')]).forEach(count);
+      io.unobserve(el);
+    }), { rootMargin: '0px 0px -12% 0px' });
+    $$('.fx-in, [data-count]').filter(el => el.matches('.fx-in') || !el.closest('.fx-in')).forEach(el => io.observe(el));
+
+    let queued = false;
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; update(); });
+    };
+    const onResize = () => { size(); seqs.forEach(s => (s.last = -1)); onScroll(); };
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    addEventListener('resize', onResize);
+    const ro = new ResizeObserver(onResize);
+    tracks.forEach(sec => ro.observe(sec.querySelector('.fx-track')));
+    if (document.fonts) document.fonts.ready.then(onResize);
+    size();
+    update();
+    return () => {
+      document.removeEventListener('scroll', onScroll, { capture: true });
+      removeEventListener('resize', onResize);
+      ro.disconnect();
+      io.disconnect();
+    };
+  }
+
+  window.Desplazamiento = { init };
+  const me = document.currentScript;
+  if (!(me && me.hasAttribute('data-manual'))) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init(), { once: true });
+    else init();
+  }
+})();
+</script>
+<script>
+/* Propiedades de ejemplo: con un cliente real, esta lista sale de una planilla */
+const P = [
+  {ref:'U-101', op:'alquiler', tipo:'depto', t:'Departamento de 1 dormitorio con balcón', b:'Nueva Córdoba', pr:'$460.000', amb:2, dor:1, m2:42, ex:'Balcón', sky:'#c9d9ee', wall:'#e9e2d6', d:'Luminoso, a tres cuadras del Buen Pastor. Cocina separada y lavadero. Edificio con portero eléctrico.'},
+  {ref:'U-102', op:'alquiler', tipo:'depto', t:'Departamento de 2 dormitorios con cochera', b:'General Paz', pr:'$620.000', amb:3, dor:2, m2:65, ex:'Cochera', sky:'#d8e4d2', wall:'#d9cbb5', d:'Contrafrente, muy silencioso. Dos dormitorios con placard y cochera cubierta.'},
+  {ref:'U-201', op:'venta', tipo:'casa', t:'Casa de 3 dormitorios con pileta', b:'Cerro de las Rosas', pr:'USD 185.000', amb:5, dor:3, m2:180, ex:'Pileta', sky:'#bfd6ec', wall:'#c8553d', d:'Casa de ladrillo visto en una planta, con quincho, parrilla y pileta. Escritura inmediata.'},
+  {ref:'U-202', op:'venta', tipo:'casa', t:'Dúplex de 2 dormitorios con patio', b:'Villa Belgrano', pr:'USD 128.000', amb:4, dor:2, m2:110, ex:'Patio', sky:'#d6e2ee', wall:'#ece6dc', d:'Dúplex a estrenar en un complejo chico de cuatro unidades. Patio propio y cochera.'},
+  {ref:'U-103', op:'alquiler', tipo:'depto', t:'Monoambiente amplio, ideal estudiantes', b:'Güemes', pr:'$380.000', amb:1, dor:0, m2:30, ex:'Amoblado', sky:'#ead9c9', wall:'#f2ede4', d:'Amoblado, cerca de la Ciudad Universitaria. Entrada inmediata.'},
+  {ref:'U-104', op:'alquiler', tipo:'otro', t:'Local comercial a la calle', b:'Alta Córdoba', pr:'$700.000', amb:1, dor:0, m2:80, ex:'Vidriera', sky:'#d4dbe8', wall:'#9fb1c7', d:'Sobre avenida, con vidriera de seis metros, baño y depósito.'},
+  {ref:'U-203', op:'venta', tipo:'otro', t:'Lote en zona residencial', b:'Argüello', pr:'USD 45.000', amb:0, dor:0, m2:400, ex:'Servicios', sky:'#cfe3d6', wall:'#7aa37f', d:'Lote de 16 por 25 metros, con agua, luz y gas en la cuadra.'},
+  {ref:'U-204', op:'venta', tipo:'depto', t:'Departamento de 3 dormitorios con vista', b:'Cerro de las Rosas', pr:'USD 142.000', amb:4, dor:3, m2:95, ex:'Vista abierta', sky:'#c4d4ea', wall:'#e3ddd2', d:'Piso alto con vista a las sierras. Dos baños, balcón corrido y cochera.'},
+];
+const ICON = {
+  amb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h9V3"/></svg>',
+  dor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 14h18M7 9V6h4v3"/></svg>',
+  m2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L20 4M4 14v6h6M14 4h6v6"/></svg>'
+};
+/* Ilustración de la fachada según el tipo (en una web real va la foto) */
+const pic = x => {
+  const g = x.tipo === 'casa'
+    ? `<path d="M90 230V140l110-60 110 60v90z" fill="${x.wall}"/><path d="M70 150l130-75 130 75" fill="none" stroke="#14213d" stroke-width="12" stroke-linejoin="round"/><rect x="180" y="170" width="40" height="60" rx="20" fill="#14213d"/><rect x="115" y="160" width="40" height="34" rx="4" fill="#fff6d8"/><rect x="245" y="160" width="40" height="34" rx="4" fill="#fff6d8"/>`
+    : x.tipo === 'otro' && x.m2 > 200
+    ? `<path d="M40 230h320" stroke="#5b7a5e" stroke-width="6"/><rect x="90" y="150" width="220" height="80" fill="none" stroke="#14213d" stroke-width="4" stroke-dasharray="10 8"/><path d="M200 150v-40" stroke="#14213d" stroke-width="4"/><path d="M200 110h40l-8 10 8 10h-40" fill="#c8553d"/>`
+    : x.tipo === 'otro'
+    ? `<rect x="80" y="90" width="240" height="140" fill="${x.wall}"/><rect x="80" y="90" width="240" height="28" fill="#c8553d"/><rect x="100" y="135" width="140" height="95" fill="#e8f0f8" stroke="#14213d" stroke-width="5"/><rect x="255" y="150" width="45" height="80" rx="3" fill="#14213d"/>`
+    : `<rect x="110" y="40" width="180" height="190" fill="${x.wall}"/>${[60,105,150].map(y => `<rect x="130" y="${y}" width="50" height="32" rx="3" fill="#fff6d8"/><rect x="220" y="${y}" width="50" height="32" rx="3" fill="#fff6d8"/><rect x="125" y="${y + 34}" width="150" height="5" fill="#14213d" opacity=".5"/>`).join('')}<rect x="180" y="195" width="40" height="35" rx="16" fill="#14213d"/>`;
+  return `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="260" fill="${x.sky}"/><circle cx="330" cy="60" r="26" fill="#fff" opacity=".7"/><path d="M0 200 C80 180 160 190 240 175 S360 185 400 180 V260 H0Z" fill="#9db59a" opacity=".55"/>${g}<rect y="230" width="400" height="30" fill="#8c9a7f"/></svg>`;
+};
+const specs = x => [x.amb && `<span>${ICON.amb}${x.amb} amb.</span>`, x.dor && `<span>${ICON.dor}${x.dor} dorm.</span>`, `<span>${ICON.m2}${x.m2} m²</span>`].filter(Boolean).join('');
+
+(() => {
+  const grid = document.getElementById('grid'), count = document.getElementById('count');
+  const selB = document.getElementById('s-barrio'), selT = document.getElementById('s-tipo');
+  [...new Set(P.map(x => x.b))].sort().forEach(b => selB.add(new Option(b, b)));
+  let op = '';
+  const draw = () => {
+    const r = P.filter(x => (!op || x.op === op) && (!selT.value || x.tipo === selT.value) && (!selB.value || x.b === selB.value));
+    count.textContent = r.length === 1 ? '1 propiedad' : `${r.length} propiedades`;
+    grid.innerHTML = r.length ? r.map(x => `
+      <button class="card fx-in is-in" type="button" data-ref="${x.ref}" aria-label="${x.t}, ${x.b}, ${x.pr}${x.op === 'alquiler' ? ' por mes' : ''}. Ver ficha">
+        <span class="pic">${pic(x)}<span class="badge ${x.op}">${x.op === 'venta' ? 'Venta' : 'Alquiler'}</span></span>
+        <span class="price">${x.pr} ${x.op === 'alquiler' ? '<small>por mes</small>' : ''}</span>
+        <h3>${x.t}</h3>
+        <span class="where">${x.b}</span>
+        <span class="specs">${specs(x)}</span>
+      </button>`).join('')
+      : '<p class="empty">No hay propiedades con esos filtros ahora. Escribinos por WhatsApp y te avisamos cuando entre una.</p>';
+  };
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    op = b.dataset.op;
+    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    draw();
+  }));
+  [selT, selB].forEach(s => s.addEventListener('change', draw));
+  document.getElementById('buscar').addEventListener('click', () => { draw(); document.getElementById('propiedades').scrollIntoView(); });
+  draw();
+
+  /* Ficha */
+  const dlg = document.getElementById('ficha'), wa = document.getElementById('d-wa');
+  const base = wa.getAttribute('href');
+  grid.addEventListener('click', e => {
+    const c = e.target.closest('.card'); if (!c) return;
+    const x = P.find(p => p.ref === c.dataset.ref);
+    document.getElementById('d-pic').innerHTML = pic(x);
+    document.getElementById('d-ref').textContent = `${x.op === 'venta' ? 'Venta' : 'Alquiler'} · ${x.b} · Ref. ${x.ref}`;
+    document.getElementById('d-title').textContent = x.t;
+    document.getElementById('d-price').textContent = x.pr + (x.op === 'alquiler' ? ' por mes' : '');
+    document.getElementById('d-specs').innerHTML = [['Ambientes', x.amb || '—'], ['Dormitorios', x.dor || '—'], ['Superficie', x.m2 + ' m²'], ['Destacado', x.ex]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+    document.getElementById('d-desc').textContent = x.d;
+    if (base.startsWith('https://wa.me/')) wa.href = `${base}?text=${encodeURIComponent(`Hola, quiero consultar por la propiedad ${x.ref} (${x.t}, ${x.b}).`)}`;
+    dlg.showModal();
+  });
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.d-close,[data-close]')) dlg.close(); });
+})();
+
+/* Tasación: arma el mensaje y abre WhatsApp. No manda nada a ningún servidor. */
+(() => {
+  const f = document.querySelector('form[data-wa]');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!f.dataset.wa) return;
+    const n = f.nombre.value.trim(), b = f.barrio.value.trim();
+    const msg = `Hola${n ? ', soy ' + n : ''}. Quiero tasar un/a ${f.tipo.value.toLowerCase()}${b ? ' en ' + b : ''}. ${f.quiero.value}.`;
+    window.open(`https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  });
+})();
+</script>
+
+<div id="demo-toast" role="status" aria-live="polite" style="all:initial;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(92vw,420px);padding:12px 16px;border-radius:12px;background:#141414;color:#fff;font:500 15px/1.4 -apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s;z-index:2147483001"></div>
+<script>
+/* Demo: los botones de contacto muestran un aviso en vez de llevar a datos que pueden ser de alguien real. */
+(() => {
+  const toast = document.getElementById('demo-toast');
+  let t;
+  const show = que => {
+    toast.textContent = 'Es una demo: en la web real, este botón abre ' + que + '.';
+    toast.style.opacity = '1';
+    clearTimeout(t);
+    t = setTimeout(() => (toast.style.opacity = '0'), 2600);
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-demo]');
+    if (a) { e.preventDefault(); e.stopImmediatePropagation(); show(a.dataset.demo); }
+  }, true);
+  document.addEventListener('submit', e => {
+    e.preventDefault(); e.stopImmediatePropagation(); show('WhatsApp con el mensaje armado');
+  }, true);
+})();
+</script>
+</body>
+</html>
