@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Fragua · Entrenamiento funcional en Alta Córdoba</title>
+<meta name="description" content="Box de entrenamiento funcional en Alta Córdoba: clases de 50 minutos en grupos de hasta 12, de lunes a sábado. Tu primera clase es sin cargo: reservala por WhatsApp.">
+<meta name="theme-color" content="#2342e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232342e8'/%3E%3Cpath d='M9 7h15l-2 5H14l-1 3h8l-2 5h-7l-2 6H5z' fill='%23ff5b24'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Fragua · Entrenamiento funcional en Alta Córdoba">
+<meta property="og:description" content="Clases de 50 minutos en grupos chicos. La primera es sin cargo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* Identidad · Fragua (entrenamiento funcional, Alta Córdoba)
+   Personalidad: enérgica, directa y de barrio · gente de 20 a 50 que quiere moverse en grupo, sin el ambiente de gimnasio de espejos; desde el celular
+   Marca: #2342e8 (azul cobalto, el del acero) · detalle #ff5b24 (la brasa de la fragua) · base clara con bloques de color
+   Letra: Unbounded (títulos, ancha y fuerte) + DM Sans (texto)
+   Firma: el corte en diagonal (como una chispa) en los bordes de las secciones y los botones
+   Tono: de vos, corto, con energía pero sin gritar ni prometer cuerpos */
+:root{
+  --bg:#f7f7f4; --surface:#ececE6; --fg:#14151c; --muted:#5b5e6b; --line:#d9d9d1;
+  --accent:#2342e8; --accent-fg:#ffffff; --accent-text:#2342e8;
+  --ink:#10133a; --ink-fg:#f3f4ff; --ink-muted:#aab0e0;
+  --ember:#ff5b24; --ember-text:#c23a0b; --cobalt:#2342e8; --cobalt-soft:#dfe4ff;
+  --font:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-display:"Unbounded",var(--font);
+  --gutter:clamp(16px,4vw,40px);
+  --wrap:1180px;
+  --cut:clamp(28px,5vw,64px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d0e14; --surface:#171925; --fg:#eef0f8; --muted:#a3a7ba; --line:#2a2d3c;
+  --accent:#6f83ff; --accent-fg:#0b0e2a; --accent-text:#9aa8ff;
+  --ink:#151a5c; --ember-text:#ff8a5c; --cobalt-soft:#1d2350;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d0e14; --surface:#171925; --fg:#eef0f8; --muted:#a3a7ba; --line:#2a2d3c;
+  --accent:#6f83ff; --accent-fg:#0b0e2a; --accent-text:#9aa8ff;
+  --ink:#151a5c; --ember-text:#ff8a5c; --cobalt-soft:#1d2350;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p,figure,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+img,svg{display:block;max-width:100%}
+a{color:var(--accent-text)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--fg);color:var(--bg);padding:10px 14px}
+.skip:focus{left:8px}
+
+/* Motor de desplazamiento · núcleo. Los estilos de cada efecto se suman aparte (references/efectos.md). */
+.fx-pin{--p:0;--pe:0;position:relative;height:var(--len,250vh)}
+.fx-stick{position:sticky;top:var(--fx-top,0px);height:calc(100vh - var(--fx-top,0px));height:calc(100svh - var(--fx-top,0px));overflow:hidden}
+.fx-track{display:flex;width:max-content;transform:translateX(var(--x,0px));will-change:transform}
+.fx-stack>*{position:sticky;top:calc(var(--fx-stack-top,14vh) + var(--i,0) * 22px);transform-origin:50% 0;transform:scale(calc(1 - var(--c,0) * .08));filter:brightness(calc(1 - var(--c,0) * .4))}
+.fx-ready .fx-in{opacity:0;transform:translateY(40px);transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.fx-ready .fx-in.is-in{opacity:1;transform:none}
+[data-words] .w{opacity:clamp(.14,calc((var(--p,1) * 1.25 * var(--n) - var(--i)) / 3),1)}
+canvas[data-frames]{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){
+  .fx-pin{height:auto!important}
+  .fx-stick{position:relative;top:auto;height:auto;min-height:100svh}
+  .fx-track{transform:none;width:auto;overflow-x:auto}
+  .fx-stack>*{position:relative;top:auto}
+  .fx-ready .fx-in{opacity:1;transform:none;transition:none}
+}
+
+/* Botones con corte en diagonal (firma) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border:0;
+  clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);
+  background:var(--ember);color:#1c0700;font:800 15px/1 var(--font-display);letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateX(3px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-blue{background:var(--accent);color:var(--accent-fg)}
+.btn-ghost{background:color-mix(in srgb,currentColor 12%,transparent);color:inherit}
+
+/* Barra */
+.bar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:2px solid var(--fg)}
+.bar .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font:900 22px/1 var(--font-display);letter-spacing:-.02em}
+.brand svg{width:30px;height:30px}
+.bar nav{display:flex;align-items:center;gap:2px}
+.bar nav a:not(.btn){color:var(--fg);text-decoration:none;font-weight:700;font-size:16px;padding:8px 12px}
+.bar nav a:not(.btn):hover{color:var(--ember-text)}
+.bar nav .btn{min-height:44px;padding:0 20px;font-size:13px;margin-left:6px}
+@media (max-width:780px){.bar nav a:not(.btn){display:none}}
+
+/* Portada en capas (efecto 11) */
+.hero{position:relative;overflow:clip;background:var(--cobalt);color:#fff;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),0 100%);padding-bottom:var(--cut)}
+.hero .layer{transform:translateY(calc((var(--v,.5) - .5) * var(--depth,0) * 1vh))}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-word{position:absolute;right:-2vw;bottom:4vh;font:900 clamp(110px,22vw,330px)/.8 var(--font-display);letter-spacing:-.06em;color:color-mix(in srgb,#fff 9%,transparent);white-space:nowrap}
+.hero-spark{position:absolute;width:clamp(160px,26vw,380px);aspect-ratio:1;right:6%;top:12%;background:var(--ember);clip-path:polygon(40% 0,75% 0,55% 40%,85% 40%,30% 100%,45% 55%,15% 55%)}
+.hero-inner{position:relative;display:grid;gap:26px;padding-top:clamp(56px,11vh,120px);padding-bottom:clamp(56px,10vh,110px);margin-left:max(0px,calc((100vw - var(--wrap)) / 2))}
+.hero-inner>*{max-width:780px}
+.hero h1{font:900 clamp(38px,6.4vw,86px)/.98 var(--font-display);letter-spacing:-.04em;text-transform:uppercase}
+.hero h1 span{color:#ffb592}
+.hero p{font-size:clamp(18px,1.7vw,21px);max-width:40ch;color:#dfe4ff}
+.hero-acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 28px;font-weight:700;font-size:16px}
+.hero-facts span{display:inline-flex;align-items:center;gap:8px}
+.hero-facts span::before{content:"";width:10px;height:10px;background:var(--ember);clip-path:polygon(30% 0,100% 0,70% 100%,0 100%)}
+@media (max-width:1100px){.hero-spark{width:clamp(110px,18vw,170px);right:4%;top:auto;bottom:calc(var(--cut) + 20px);opacity:.9}}
+
+/* Cinta que corre */
+.ticker{overflow:hidden;background:var(--fg);color:var(--bg);margin-top:calc(var(--cut) * -0.4);rotate:-2deg;width:110%;margin-left:-5%;position:relative;z-index:2}
+.ticker div{display:flex;gap:36px;width:max-content;padding:14px 0;font:900 clamp(18px,2.4vw,28px)/1 var(--font-display);text-transform:uppercase;animation:run 26s linear infinite}
+.ticker span{display:inline-flex;align-items:center;gap:36px}
+.ticker span::after{content:"";width:18px;height:18px;background:var(--ember);clip-path:polygon(40% 0,75% 0,55% 40%,85% 40%,30% 100%,45% 55%,15% 55%)}
+@keyframes run{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}}
+
+/* Secciones */
+.sec{padding:clamp(72px,12vh,130px) 0}
+.sec-head{display:grid;gap:12px;margin-bottom:clamp(30px,5vh,52px);max-width:52ch}
+.sec h2.big,h2.big{font:900 clamp(32px,4.6vw,60px)/1 var(--font-display);letter-spacing:-.04em;text-transform:uppercase}
+.sec-head p{color:var(--muted)}
+
+/* Clases */
+.classes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.klass{position:relative;display:grid;gap:10px;align-content:start;padding:26px 22px 24px;background:var(--surface);clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.klass .kicon{width:52px;height:52px;display:grid;place-items:center;background:var(--fg);color:var(--bg);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.klass .kicon svg{width:26px;height:26px}
+.klass h3{font:800 21px/1.15 var(--font-display);letter-spacing:-.02em;margin-top:6px}
+.klass p{color:var(--muted);font-size:16.5px;line-height:1.5}
+.level{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;margin-top:4px}
+.level i{width:16px;height:16px;background:var(--line);clip-path:polygon(40% 0,75% 0,55% 40%,85% 40%,30% 100%,45% 55%,15% 55%)}
+.level i.on{background:var(--ember)}
+@media (max-width:980px){.classes{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.classes{grid-template-columns:1fr}}
+
+/* Horario */
+.sched{background:var(--ink);color:var(--ink-fg);clip-path:polygon(0 var(--cut),100% 0,100% calc(100% - var(--cut)),0 100%);padding:calc(var(--cut) + clamp(56px,10vh,110px)) 0}
+.sched .sec-head p{color:var(--ink-muted)}
+.daybar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gutter) * -1) 14px;padding:0 var(--gutter) 4px}
+.daybar::-webkit-scrollbar{display:none}
+.daybar button,.filters button{flex:none;min-height:48px;padding:0 18px;border:2px solid color-mix(in srgb,var(--ink-fg) 30%,transparent);background:transparent;color:var(--ink-fg);font:700 16px var(--font);cursor:pointer}
+.daybar button[aria-selected="true"]{background:var(--ink-fg);color:var(--ink);border-color:var(--ink-fg)}
+.daybar small{display:block;font-size:11px;line-height:1;color:var(--ember)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px}
+.filters button{min-height:40px;padding:0 14px;font-size:14.5px;border-radius:999px}
+.filters button[aria-pressed="true"]{background:var(--ember);border-color:var(--ember);color:#1c0700}
+@media (max-width:560px){.daybar{display:grid;grid-template-columns:repeat(6,1fr);margin:0 0 14px;padding:0;overflow:visible}.daybar button{padding:0;min-width:0;font-size:15px}}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.slot{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;align-items:center;padding:16px 18px;background:color-mix(in srgb,var(--ink-fg) 8%,transparent);border-left:5px solid var(--c,var(--ember))}
+.slot time{grid-row:span 2;font:800 22px/1 var(--font-display);font-variant-numeric:tabular-nums}
+.slot b{font-size:17px}
+.slot span{font-size:14.5px;color:var(--ink-muted)}
+.slots .empty{grid-column:1/-1;color:var(--ink-muted);padding:16px 0}
+
+/* Planes */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.plan{display:flex;flex-direction:column;gap:14px;padding:30px 26px;border:2px solid var(--fg);background:var(--bg)}
+.plan.is-top{background:var(--cobalt);color:#fff;border-color:var(--cobalt);position:relative}
+.plan.is-top .tag{position:absolute;top:-16px;left:22px;background:var(--ember);color:#1c0700;font:800 12px/1 var(--font-display);padding:9px 14px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.plan h3{font:800 20px/1.2 var(--font-display);letter-spacing:-.01em}
+.plan .amt{font:900 clamp(34px,3.6vw,46px)/1 var(--font-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.plan .amt small{font:500 16px var(--font);letter-spacing:0;opacity:.8}
+.plan ul{display:grid;gap:8px;font-size:16.5px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;background:var(--ember);clip-path:polygon(30% 0,100% 0,70% 100%,0 100%)}
+.plan .btn{margin-top:auto;width:100%}
+.plans-note{margin-top:22px;color:var(--muted);font-size:15.5px}
+@media (max-width:900px){.plans{grid-template-columns:1fr}.plan.is-top{order:-1}}
+
+/* Primera clase */
+.first{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:start}
+.bring{display:grid;gap:0;border-top:2px solid var(--fg)}
+.bring li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.bring .n{font:900 26px/1 var(--font-display);color:var(--ember-text)}
+.bring b{display:block}
+.bring span span{color:var(--muted);font-size:16.5px}
+.faq{display:grid;gap:8px}
+.faq details{background:var(--surface);padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:18px 0;font-weight:700;font-size:17.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;background:var(--ember);clip-path:polygon(0 30%,100% 30%,50% 90%);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(180deg)}
+.faq details p{padding:0 0 18px;color:var(--muted)}
+@media (max-width:860px){.first{grid-template-columns:1fr}}
+
+/* Reservar prueba */
+.try{background:var(--ember);color:#1c0700;clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%);padding:calc(var(--cut) + clamp(56px,10vh,110px)) 0 clamp(64px,10vh,110px)}
+.try-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.try h2.big{color:#1c0700;font-size:clamp(30px,3.8vw,50px)}
+.try .sec-head p{color:#4a1a05}
+.where{display:grid;gap:8px;font-weight:600}
+.where span{display:block;font-weight:400}
+.where{grid-template-columns:26px 1fr;column-gap:12px}
+.where svg{grid-row:span 2;width:24px;height:24px;margin-top:2px}
+.try .sec-head{gap:16px}
+.map{margin-top:24px;border:2px solid #1c0700;background:#ffd9c7;clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+.map iframe{display:block;width:100%;height:220px;border:0}
+@media (max-width:520px){.hero-acts .btn{flex:1 1 100%}}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fff;color:#14151c;padding:clamp(20px,3vw,34px);clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%)}
+.form .full{grid-column:1/-1}
+.field{display:grid;gap:6px}
+.field label{font-weight:700;font-size:16px}
+.field label small{font-weight:400;color:#5b5e6b}
+input,select{width:100%;min-height:52px;padding:0 14px;border:2px solid #d9d9d1;background:#fff;color:#14151c;font:400 17px var(--font);border-radius:0}
+input:focus,select:focus{outline:none;border-color:#2342e8}
+.form .btn{grid-column:1/-1;width:100%}
+.form-err{grid-column:1/-1;color:#b3261e;font-weight:700;font-size:15.5px}
+.form-note{grid-column:1/-1;color:#5b5e6b;font-size:15px;text-align:center}
+@media (max-width:860px){.try-grid{grid-template-columns:1fr}}
+@media (max-width:460px){.form{grid-template-columns:1fr}}
+
+/* Pie */
+.foot{background:var(--fg);color:var(--bg);padding:48px 0 40px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+.foot p,.foot li{opacity:.8;font-size:16px}
+.foot a{color:inherit}
+.foot ul{display:grid;gap:6px}
+.foot .name{font:900 26px var(--font-display)}
+
+/* WhatsApp flotante */
+.wa-float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;
+  display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border-radius:999px;
+  background:#25d366;color:#06301a;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.35)}
+.wa-float svg{width:26px;height:26px}
+.wa-float:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+@media (max-width:600px){.wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.wa-float{padding:0 13px}}
+</style>
+</head>
+<body>
+<div id="demo-aviso" role="note" style="all:initial;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding:10px 16px;background:#141414;color:#fff;font:500 14px/1.4 -apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;position:relative;z-index:2147483000">
+  <span>Proyecto de práctica de Alejo Slek: el negocio y sus datos son ficticios.</span>
+  <a href="../../" style="color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px">← Volver</a>
+</div>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Fragua, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#2342e8"/><path d="M9 7h15l-2 5H14l-1 3h8l-2 5h-7l-2 6H5z" fill="#ff5b24"/></svg>FRAGUA</a>
+    <nav aria-label="Secciones">
+      <a href="#clases">Clases</a>
+      <a href="#horarios">Horarios</a>
+      <a href="#planes">Planes</a>
+      <a class="btn" href="#prueba">Clase gratis</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="hero fx-view" aria-labelledby="titulo">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="layer" style="--depth:-14;position:absolute;inset:0"><span class="hero-word">FRAGUA</span></div>
+      <div class="layer" style="--depth:10;position:absolute;inset:0"><span class="hero-spark"></span></div>
+    </div>
+    <div class="wrap hero-inner">
+      <h1 id="titulo">Entrená en grupo,<br><span>a tu ritmo.</span></h1>
+      <p>Box de entrenamiento funcional en Alta Córdoba. Clases de 50 minutos, con un profe que te corrige y grupos de hasta 12 personas.</p>
+      <div class="hero-acts">
+        <a class="btn" href="#prueba">Reservá tu clase gratis</a>
+        <a class="btn btn-ghost" href="#horarios">Ver horarios</a>
+      </div>
+      <p class="hero-facts"><span>Para todos los niveles</span><span>De lunes a sábado</span><span>Desde $38.000 por mes</span></p>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div><span>Funcional</span><span>Fuerza</span><span>Movilidad</span><span>Intervalos</span><span>Funcional</span><span>Fuerza</span><span>Movilidad</span><span>Intervalos</span></div>
+  </div>
+
+  <section class="sec" id="clases" aria-labelledby="t-clases">
+    <div class="wrap">
+      <div class="sec-head fx-in">
+        <h2 class="big" id="t-clases">Cuatro clases, un mismo equipo</h2>
+        <p>Todas se adaptan: si es tu primera vez, el profe te da una variante más fácil de cada ejercicio.</p>
+      </div>
+      <ul class="classes">
+        <li class="klass fx-in"><span class="kicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M5 9l7-2 7 2M12 7v7l-4 7M12 14l4 7"/></svg></span><h3>Funcional</h3><p>Circuitos con el peso del cuerpo, kettlebells y cajones. La clase más completa.</p><span class="level" aria-label="Intensidad media"><i class="on"></i><i class="on"></i><i></i>Intensidad media</span></li>
+        <li class="klass fx-in" style="--d:.06s"><span class="kicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></span><h3>Fuerza</h3><p>Sentadilla, peso muerto y press, con técnica primero y carga después.</p><span class="level" aria-label="Intensidad alta"><i class="on"></i><i class="on"></i><i class="on"></i>Intensidad alta</span></li>
+        <li class="klass fx-in" style="--d:.12s"><span class="kicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6M6 21c2-4 4-8 6-8s4 4 6 8M4 11c3 0 5-1 8-1s5 1 8 1"/></svg></span><h3>Movilidad</h3><p>Elongación y control del cuerpo. Ideal si pasás muchas horas sentado.</p><span class="level" aria-label="Intensidad baja"><i class="on"></i><i></i><i></i>Intensidad baja</span></li>
+        <li class="klass fx-in" style="--d:.18s"><span class="kicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><h3>Intervalos</h3><p>Bloques cortos de trabajo y descanso, con música fuerte. Se transpira.</p><span class="level" aria-label="Intensidad alta"><i class="on"></i><i class="on"></i><i class="on"></i>Intensidad alta</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sched" id="horarios" aria-labelledby="t-hor">
+    <div class="wrap">
+      <div class="sec-head fx-in">
+        <h2 class="big" id="t-hor">Horarios</h2>
+        <p>Elegí el día y, si querés, el tipo de clase. Arranca en el día de hoy.</p>
+      </div>
+      <div class="daybar" role="tablist" aria-label="Día de la semana"></div>
+      <div class="filters" role="group" aria-label="Tipo de clase">
+        <button type="button" aria-pressed="true" data-f="">Todas</button>
+        <button type="button" aria-pressed="false" data-f="Funcional">Funcional</button>
+        <button type="button" aria-pressed="false" data-f="Fuerza">Fuerza</button>
+        <button type="button" aria-pressed="false" data-f="Movilidad">Movilidad</button>
+        <button type="button" aria-pressed="false" data-f="Intervalos">Intervalos</button>
+      </div>
+      <div class="slots" id="slots" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="planes" aria-labelledby="t-planes">
+    <div class="wrap">
+      <div class="sec-head fx-in">
+        <h2 class="big" id="t-planes">Planes</h2>
+        <p>Pagás por mes. Sin matrícula y sin contrato: si un mes no podés, no pagás.</p>
+      </div>
+      <div class="plans">
+        <article class="plan fx-in"><h3>2 veces por semana</h3><p class="amt">$38.000 <small>por mes</small></p><ul><li>Cualquier clase del horario</li><li>Elegís los días cada semana</li></ul><a class="btn btn-blue" href="#demo" data-demo="WhatsApp" target="_blank" rel="noopener">Quiero este plan</a></article>
+        <article class="plan is-top fx-in" style="--d:.08s"><span class="tag">El más elegido</span><h3>3 veces por semana</h3><p class="amt">$45.000 <small>por mes</small></p><ul><li>Cualquier clase del horario</li><li>Una evaluación física por trimestre</li></ul><a class="btn" href="#demo" data-demo="WhatsApp" target="_blank" rel="noopener">Quiero este plan</a></article>
+        <article class="plan fx-in" style="--d:.16s"><h3>Libre</h3><p class="amt">$52.000 <small>por mes</small></p><ul><li>Todas las clases que quieras</li><li>Una evaluación física por trimestre</li></ul><a class="btn btn-blue" href="#demo" data-demo="WhatsApp" target="_blank" rel="noopener">Quiero este plan</a></article>
+      </div>
+      <p class="plans-note fx-in">Precios de octubre de 2026. Pagando en efectivo o transferencia del 1 al 10 de cada mes, 10 % menos.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t-primera" style="padding-top:0">
+    <div class="wrap first">
+      <div>
+        <div class="sec-head fx-in"><h2 class="big" id="t-primera">Tu primera clase</h2></div>
+        <ol class="bring fx-in">
+          <li><span class="n" aria-hidden="true">01</span><span><b>Reservá por WhatsApp</b><span>Es sin cargo. Elegís el día y el horario.</span></span></li>
+          <li><span class="n" aria-hidden="true">02</span><span><b>Traé ropa cómoda y agua</b><span>Zapatillas, toalla y botella. Hay vestuario con duchas.</span></span></li>
+          <li><span class="n" aria-hidden="true">03</span><span><b>Llegá diez minutos antes</b><span>El profe te pregunta si tenés alguna lesión y te muestra el lugar.</span></span></li>
+        </ol>
+      </div>
+      <div>
+        <div class="sec-head fx-in"><h2 class="big" id="t-faq" style="font-size:clamp(26px,3vw,38px)">Dudas comunes</h2></div>
+        <div class="faq">
+          <details><summary>Nunca entrené. ¿Puedo ir igual?</summary><p>Sí. Cada ejercicio tiene una versión más fácil y el profe te la muestra. Arrancá con Movilidad o Funcional.</p></details>
+          <details><summary>¿Necesito un apto físico?</summary><p>Sí, te lo pedimos durante el primer mes. Es una constancia de tu médico de que podés hacer actividad física.</p></details>
+          <details><summary>¿Hasta qué edad se puede entrenar?</summary><p>Entrenan con nosotros personas de 16 a más de 60 años. Si tenés alguna condición de salud, consultalo antes con tu médico.</p></details>
+          <details><summary>¿Hay estacionamiento?</summary><p>No tenemos propio, pero en la cuadra suele haber lugar. Hay bicicletero adentro.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="try" id="prueba" aria-labelledby="t-try">
+    <div class="wrap try-grid">
+      <div>
+        <div class="sec-head">
+          <h2 class="big" id="t-try">Tu primera clase va por nuestra cuenta</h2>
+          <p>Elegí el día y la clase, y se abre WhatsApp con la reserva lista. Te confirmamos el lugar enseguida.</p>
+        </div>
+        <p class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Alta Córdoba, Córdoba<span>A media cuadra del bulevar. Te mandamos la ubicación al reservar.</span></p>
+        <p class="where" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Lunes a viernes de 7 a 22<span>Sábados de 9 a 12</span></p>
+        <div class="map"><iframe title="Mapa del barrio Alta Córdoba" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=-64.1960%2C-31.3920%2C-64.1740%2C-31.3770&amp;layer=mapnik"></iframe></div>
+      </div>
+      <form class="form" data-wa="" novalidate>
+        <div class="field"><label for="f-dia">Día</label>
+          <select id="f-dia" name="dia"><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option></select></div>
+        <div class="field"><label for="f-clase">Clase</label>
+          <select id="f-clase" name="clase"><option>Funcional</option><option>Fuerza</option><option>Movilidad</option><option>Intervalos</option><option>La que me recomienden</option></select></div>
+        <div class="field full"><label for="f-hora">Horario</label>
+          <select id="f-hora" name="hora"><option>Temprano (7 a 9)</option><option>Mediodía (12 a 14)</option><option selected>Tarde (17 a 19)</option><option>Noche (19 a 22)</option><option>Sábado a la mañana</option></select></div>
+        <div class="field full"><label for="f-nom">Tu nombre <small>(opcional)</small></label><input id="f-nom" name="nombre" type="text" autocomplete="given-name"></div>
+        <p class="form-err" role="alert" id="f-err"></p>
+        <button class="btn btn-blue" type="submit">Reservar por WhatsApp</button>
+        <p class="form-note">No guardamos nada: sólo se arma el mensaje.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div style="display:grid;gap:10px;max-width:34ch">
+      <span class="name">FRAGUA</span>
+      <p>Entrenamiento funcional en Alta Córdoba. Grupos chicos, todos los niveles.</p>
+    </div>
+    <ul>
+      <li>WhatsApp: <a href="#demo" data-demo="WhatsApp" target="_blank" rel="noopener">351 000-0000</a></li>
+      <li>Instagram: <a href="#demo" data-demo="Instagram" target="_blank" rel="noopener">@cuenta.de.ejemplo</a></li>
+      <li>Lunes a viernes de 7 a 22, sábados de 9 a 12</li>
+    </ul>
+  </div>
+</footer>
+
+<a class="wa-float" href="#demo" data-demo="WhatsApp" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script>
+/* Motor de desplazamiento · sin librerías.
+   Lee clases y atributos data-* de la página; las animaciones las hace el CSS con
+   la variable --p (de 0 a 1), que este motor actualiza mientras se baja.
+   Uso normal: scripts/incrustar.py lo pega al final del <body>.
+   En React/Vue/Next: cargarlo con <script src="motor.js" data-manual> y llamar
+   window.Desplazamiento.init() al montar la página; init() devuelve la función para desmontar. */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const smooth = t => t * t * (3 - 2 * t);
+  const decimals = s => ((s || '').split('.')[1] || '').length;
+
+  function init(root = document) {
+    const $$ = s => [...root.querySelectorAll(s)];
+    const lang = document.documentElement.lang || 'es';
+    const pins = $$('.fx-pin');
+    const tracks = pins.filter(s => s.querySelector('.fx-track'));
+    const views = $$('.fx-view');
+    const stacks = $$('.fx-stack');
+    document.documentElement.classList.add('fx-ready');
+
+    // Texto que se enciende: cada palabra en un <span class="w"> con su índice.
+    $$('[data-words]').forEach(el => {
+      if (el.querySelector('.w')) return;
+      const ws = el.textContent.trim().split(/\s+/);
+      el.textContent = '';
+      ws.forEach((w, i) => {
+        const s = document.createElement('span');
+        s.className = 'w';
+        s.style.setProperty('--i', i);
+        s.textContent = w;
+        el.append(s, ' ');
+      });
+      el.style.setProperty('--n', ws.length);
+    });
+
+    stacks.forEach(list => [...list.children].forEach((c, i) => c.style.setProperty('--i', i)));
+
+    // Secuencia de fotos en un <canvas data-frames>.
+    const seqs = $$('canvas[data-frames]').map(cv => {
+      const n = +cv.dataset.frames, pad = +(cv.dataset.pad || 0), start = +(cv.dataset.start || 0);
+      const s = { cv, n, sec: cv.closest('.fx-pin'), a: +(cv.dataset.a || 0), b: +(cv.dataset.b || 1), cover: cv.dataset.fit === 'cover', last: -1 };
+      s.imgs = Array.from({ length: n }, (_, i) => {
+        const im = new Image();
+        im.onload = () => { s.last = -1; draw(s); };
+        im.src = cv.dataset.src.replace('{i}', String(i + start).padStart(pad, '0'));
+        return im;
+      });
+      return s;
+    });
+
+    function draw(s) {
+      const cv = s.cv, dpr = Math.min(2, devicePixelRatio || 1);
+      const W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
+      if (!W || !H) return;
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; s.last = -1; }
+      const p = s.sec ? s.sec._p || 0 : 0;
+      const want = Math.round(clamp((p - s.a) / Math.max(1e-6, s.b - s.a), 0, 1) * (s.n - 1));
+      let i = -1;
+      for (let d = 0; d < s.n && i < 0; d++) {
+        if (want - d >= 0 && s.imgs[want - d].naturalWidth) i = want - d;
+        else if (want + d < s.n && s.imgs[want + d].naturalWidth) i = want + d;
+      }
+      if (i < 0 || i === s.last) return;
+      s.last = i;
+      const im = s.imgs[i], ctx = cv.getContext('2d');
+      const r = (s.cover ? Math.max : Math.min)(W / im.naturalWidth, H / im.naturalHeight);
+      const w = im.naturalWidth * r, h = im.naturalHeight * r;
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+    }
+
+    // Galería de costado: la sección mide lo que tiene que correr la pista.
+    function size() {
+      tracks.forEach(sec => {
+        const tr = sec.querySelector('.fx-track'), st = sec.querySelector('.fx-stick') || sec;
+        sec._dist = reduce ? 0 : Math.max(0, Math.max(tr.offsetWidth, tr.scrollWidth) - st.clientWidth);
+        if (!reduce) sec.style.height = `calc(100svh + ${sec._dist}px)`;
+        sec._p = undefined;
+      });
+    }
+
+    function update() {
+      const vh = innerHeight;
+      pins.forEach(sec => {
+        const r = sec.getBoundingClientRect();
+        const p = reduce ? +(sec.dataset.rest || 1) : clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+        if (sec._p === p) return;
+        sec._p = p;
+        sec.style.setProperty('--p', p.toFixed(4));
+        sec.style.setProperty('--pe', smooth(p).toFixed(4));
+        if (sec._dist) sec.style.setProperty('--x', `${(-p * sec._dist).toFixed(1)}px`);
+      });
+      views.forEach(el => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--v', (reduce ? 0.5 : clamp((vh - r.top) / (vh + r.height), 0, 1)).toFixed(4));
+      });
+      stacks.forEach(list => {
+        const cards = [...list.children];
+        cards.forEach((c, i) => {
+          const next = cards[i + 1];
+          let v = 0;
+          if (next && !reduce) {
+            const top = c.getBoundingClientRect().top, h = c.offsetHeight;
+            v = clamp((top + h - next.getBoundingClientRect().top) / Math.max(1, h - 22), 0, 1);
+          }
+          c.style.setProperty('--c', v.toFixed(3));
+        });
+      });
+      seqs.forEach(draw);
+    }
+
+    // Aparición al entrar y números que cuentan.
+    const fmt = (v, d) => v.toLocaleString(lang, { minimumFractionDigits: d, maximumFractionDigits: d });
+    function count(el) {
+      const to = parseFloat(el.dataset.count), d = decimals(el.dataset.count);
+      if (reduce) { el.textContent = fmt(to, d); return; }
+      const t0 = performance.now(), D = +(el.dataset.ms || 1400);
+      const f = now => {
+        const t = clamp((now - t0) / D, 0, 1);
+        el.textContent = fmt(to * (1 - Math.pow(1 - t, 3)), d);
+        if (t < 1) requestAnimationFrame(f);
+      };
+      requestAnimationFrame(f);
+    }
+    if (!reduce) $$('[data-count]').forEach(el => (el.textContent = fmt(0, decimals(el.dataset.count))));
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      el.classList.add('is-in');
+      (el.matches('[data-count]') ? [el] : [...el.querySelectorAll('[data-count]')]).forEach(count);
+      io.unobserve(el);
+    }), { rootMargin: '0px 0px -12% 0px' });
+    $$('.fx-in, [data-count]').filter(el => el.matches('.fx-in') || !el.closest('.fx-in')).forEach(el => io.observe(el));
+
+    let queued = false;
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; update(); });
+    };
+    const onResize = () => { size(); seqs.forEach(s => (s.last = -1)); onScroll(); };
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    addEventListener('resize', onResize);
+    const ro = new ResizeObserver(onResize);
+    tracks.forEach(sec => ro.observe(sec.querySelector('.fx-track')));
+    if (document.fonts) document.fonts.ready.then(onResize);
+    size();
+    update();
+    return () => {
+      document.removeEventListener('scroll', onScroll, { capture: true });
+      removeEventListener('resize', onResize);
+      ro.disconnect();
+      io.disconnect();
+    };
+  }
+
+  window.Desplazamiento = { init };
+  const me = document.currentScript;
+  if (!(me && me.hasAttribute('data-manual'))) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init(), { once: true });
+    else init();
+  }
+})();
+</script>
+<script>
+/* Horario: día (arranca hoy, con la hora de Córdoba) + filtro por tipo de clase */
+(() => {
+  const COLOR = {Funcional:'#ff5b24', Fuerza:'#6f83ff', Movilidad:'#3ccf91', Intervalos:'#ffcf3d'};
+  const LV = [['07:00','Funcional'],['08:00','Fuerza'],['12:30','Intervalos'],['17:30','Movilidad'],['18:30','Funcional'],['19:30','Fuerza'],['20:30','Intervalos']];
+  const MJ = [['07:00','Intervalos'],['08:00','Funcional'],['12:30','Funcional'],['17:30','Fuerza'],['18:30','Intervalos'],['19:30','Funcional'],['20:30','Movilidad']];
+  const H = {1:LV, 2:MJ, 3:LV, 4:MJ, 5:LV, 6:[['09:00','Funcional'],['10:00','Movilidad'],['11:00','Intervalos']]};
+  const N = {1:'Lun',2:'Mar',3:'Mié',4:'Jue',5:'Vie',6:'Sáb'};
+  const FULL = {1:'Lunes',2:'Martes',3:'Miércoles',4:'Jueves',5:'Viernes',6:'Sábado'};
+  const d0 = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US', {timeZone: 'America/Argentina/Cordoba', weekday: 'short'}).format(new Date()));
+  let day = d0 === 0 ? 1 : d0, filt = '';
+  const bar = document.querySelector('.daybar'), box = document.getElementById('slots');
+  const draw = () => {
+    bar.querySelectorAll('button').forEach(b => { const on = +b.dataset.d === day; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    const list = H[day].filter(([, k]) => !filt || k === filt);
+    box.innerHTML = list.length ? list.map(([t, k]) => `<div class="slot" style="--c:${COLOR[k]}"><time>${t}</time><b>${k}</b><span>50 min · hasta 12 personas</span></div>`).join('')
+      : `<p class="empty">El ${FULL[day].toLowerCase()} no hay clases de ${filt}. Probá otro día.</p>`;
+  };
+  Object.keys(N).forEach(d => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.d = d; b.setAttribute('aria-controls', 'slots');
+    b.innerHTML = N[d] + (+d === d0 ? '<small>hoy</small>' : '');
+    b.setAttribute('aria-label', FULL[d] + (+d === d0 ? ', hoy' : ''));
+    b.addEventListener('click', () => { day = +d; draw(); });
+    bar.appendChild(b);
+  });
+  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+    filt = b.dataset.f;
+    document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    draw();
+  }));
+  draw();
+})();
+
+/* Clase de prueba: arma el mensaje y abre WhatsApp. No manda nada a ningún servidor. */
+(() => {
+  const f = document.querySelector('form[data-wa]');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!f.dataset.wa) return;
+    const n = f.nombre.value.trim();
+    const msg = `Hola${n ? ', soy ' + n : ''}. Quiero reservar mi clase de prueba: ${f.clase.value.toLowerCase()}, el ${f.dia.value.toLowerCase()}, ${f.hora.value.toLowerCase()}.`;
+    window.open(`https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  });
+})();
+</script>
+
+<div id="demo-toast" role="status" aria-live="polite" style="all:initial;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(92vw,420px);padding:12px 16px;border-radius:12px;background:#141414;color:#fff;font:500 15px/1.4 -apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s;z-index:2147483001"></div>
+<script>
+/* Demo: los botones de contacto muestran un aviso en vez de llevar a datos que pueden ser de alguien real. */
+(() => {
+  const toast = document.getElementById('demo-toast');
+  let t;
+  const show = que => {
+    toast.textContent = 'Es una demo: en la web real, este botón abre ' + que + '.';
+    toast.style.opacity = '1';
+    clearTimeout(t);
+    t = setTimeout(() => (toast.style.opacity = '0'), 2600);
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-demo]');
+    if (a) { e.preventDefault(); e.stopImmediatePropagation(); show(a.dataset.demo); }
+  }, true);
+  document.addEventListener('submit', e => {
+    e.preventDefault(); e.stopImmediatePropagation(); show('WhatsApp con el mensaje armado');
+  }, true);
+})();
+</script>
+</body>
+</html>
