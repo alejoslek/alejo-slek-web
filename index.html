@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="Alejo Slek">
-<meta property="og:title" content="Alejo Slek · Webs y sistemas para empresas">
+<meta property="og:title" content="Alejo Slek · Páginas web y sistemas para negocios">
 <meta property="og:description" content="Tu negocio, más fácil de encontrar y de manejar. En Córdoba y a distancia.">
 <meta property="og:url" content="https://alejo-slek.netlify.app/">
 <meta property="og:image" content="https://alejo-slek.netlify.app/img/og.jpg">
@@ -77,6 +77,7 @@ h1,h2,h3,p,figure{margin:0}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.s-card.r :focus-visible,.tile.next:focus-visible,.fin-over :focus-visible,.flota:focus-visible{outline-color:var(--fg)}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
 .on-ink{background:var(--ink);color:var(--ink-fg)}
 
@@ -117,7 +118,7 @@ canvas[data-frames]{display:block;width:100%;height:100%}
 .hero{display:grid;gap:22px;padding-top:clamp(26px,5vw,56px);padding-bottom:clamp(64px,12vh,120px)}
 .hero h1{font-weight:800;font-size:clamp(32px,6vw,72px);line-height:1.04;letter-spacing:-.04em;max-width:15ch}
 .hero h1 .kicker{display:block;font-size:clamp(15px,1.5vw,18px);font-weight:800;letter-spacing:0;line-height:1.3;margin-bottom:.8em;color:var(--accent-text)}
-.hero h1 em{font-style:normal;background:var(--accent);padding:0 .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero h1 em{white-space:nowrap;font-style:normal;background:var(--accent);padding:0 .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .lead{color:var(--muted);font-size:clamp(18px,1.6vw,21px);max-width:44ch}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font-weight:800;font-size:17px;text-decoration:none;background:var(--fg);color:#fff;transition:transform .15s}
@@ -131,6 +132,7 @@ canvas[data-frames]{display:block;width:100%;height:100%}
 .sec-head h2{font-weight:800;font-size:clamp(34px,5vw,64px);line-height:1.02;letter-spacing:-.035em}
 .sec-head p{color:var(--muted);max-width:52ch}
 @media (min-width:900px){.sec-head{grid-template-columns:1fr 1fr;align-items:end}}
+@media (max-width:640px){.sec{padding-top:60px;padding-bottom:60px}}
 
 /* ── Lo que hago: tarjetas que se apilan ── */
 .fx-stack{--fx-stack-top:12vh;padding-bottom:4vh}
@@ -181,9 +183,41 @@ canvas[data-frames]{display:block;width:100%;height:100%}
   background:var(--accent);color:var(--fg);clip-path:circle(calc(var(--t) * 80%) at 50% 50%)}
 .fin-over h2{font-weight:900;font-size:clamp(56px,12vw,170px);line-height:.86;letter-spacing:-.06em;transform:translateY(calc((1 - var(--t)) * 30px))}
 .fin-over p{font-size:clamp(18px,1.8vw,22px);max-width:34ch;font-weight:600}
-.fin-over .btns{margin-top:8px}
 .fin-over small{font-size:15px;max-width:44ch;margin-top:10px}
 .anchor{position:absolute;left:0;top:calc(100% - 100vh);top:calc(100% - 100svh)}
+
+/* ── Tarjeta 04: botón para probar el asistente ── */
+.s-card .btn{align-self:flex-start;margin-top:6px}
+
+/* ── Ejemplos: "Ver más" ── */
+.tiles.cerrado .x{display:none}
+.mas{display:flex;justify-content:center;margin-top:16px}
+.mas .btn{width:100%;max-width:420px}
+.next-wrap{margin-top:8px}
+.next-wrap .tile.next{min-height:120px}
+/* ── Contacto: mail a la vista ── */
+/* Tres canales en filas, cada uno con su ícono en un cuadrito (la firma de la web) */
+.canales{display:grid;gap:10px;width:min(100%,460px);margin-top:4px}
+.canal{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;min-height:66px;padding:10px 18px 10px 11px;text-decoration:none;color:var(--fg);box-shadow:inset 0 0 0 2px var(--fg);transition:transform .15s}
+.canal:hover{transform:translateX(4px)}
+.canal i{display:grid;place-items:center;width:44px;height:44px;background:var(--fg);color:#fff}
+.canal svg{width:24px;height:24px}
+.canal b{display:block;font-weight:800;font-size:19px;line-height:1.15}
+.canal span{display:block;font-size:14px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.canal .fl{font-weight:900;font-size:22px}
+.canal.wa{background:var(--fg);color:#fff;box-shadow:none}
+.canal.wa i{background:var(--accent);color:var(--fg)}
+@media (prefers-reduced-motion:reduce){.canal{transition:none}}
+.copiar{font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.copiar button{font:inherit;font-weight:800;font-size:14px;min-height:40px;padding:0 14px;border:0;background:var(--fg);color:#fff;cursor:pointer}
+
+/* ── Botón "Escribime" fijo (sólo celular) ── */
+.flota{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px;font-weight:800;font-size:17px;text-decoration:none;background:var(--fg);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.22);
+  opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .25s,transform .25s}
+.flota.ver{opacity:1;transform:none;pointer-events:auto}
+.flota::before{content:"";width:12px;height:12px;background:var(--accent)}
+@media (min-width:900px){.flota{display:none}}
+@media (prefers-reduced-motion:reduce){.flota{transition:none}}
 
 .foot{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:15px;color:var(--muted)}
 </style>
@@ -192,12 +226,12 @@ canvas[data-frames]{display:block;width:100%;height:100%}
 
 <header class="top wrap">
   <a class="brand" href="#inicio" aria-label="Alejo Slek, inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#e5482d"/><text x="20" y="27.5" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="18" fill="#141414" letter-spacing="-1">AS</text></svg>Sistemas y webs</a>
-  <nav aria-label="Secciones"><a href="#hago">Lo que hago</a><a href="#trabajos">Trabajos</a><a class="cta" href="#contacto">Contacto</a></nav>
+  <nav aria-label="Secciones"><a href="#hago">Lo que hago</a><a href="#trabajos">Ejemplos</a><a class="cta" href="#contacto">Contacto</a></nav>
 </header>
 
 <main id="inicio">
   <!-- Portada -->
-  <section class="wrap" aria-labelledby="titulo">
+  <section class="wrap" id="portada" aria-labelledby="titulo">
     <p class="name" aria-hidden="true">Alejo<br>Slek</p>
     <div class="blocks" aria-hidden="true">
       <i class="r fx-in"></i><i class="fx-in" style="--d:.04s"></i><i class="k fx-in" style="--d:.08s"></i><i class="fx-in" style="--d:.12s"></i><i class="o fx-in" style="--d:.16s"></i><i class="fx-in" style="--d:.2s"></i><i class="fx-in" style="--d:.24s"></i><i class="o fx-in" style="--d:.28s"></i><i class="fx-in" style="--d:.32s"></i><i class="r fx-in" style="--d:.36s"></i><i class="fx-in" style="--d:.4s"></i><i class="k fx-in" style="--d:.44s"></i>
@@ -205,37 +239,47 @@ canvas[data-frames]{display:block;width:100%;height:100%}
     <div class="hero">
       <h1 id="titulo"><span class="kicker">Páginas web y sistemas en Córdoba</span>Tu negocio, <em>más fácil</em> de encontrar y de manejar.</h1>
       <p class="lead">Soy Alejo Slek y me ocupo del sistema de información de tu negocio: la página web donde te encuentran, los procesos de todos los días y las herramientas que los ordenan. En Córdoba y a distancia.</p>
-      <div class="btns"><a class="btn" href="#contacto">Escribime</a><a class="btn line" href="#trabajos">Ver trabajos</a></div>
+      <div class="btns"><a class="btn" href="#contacto">Escribime</a><a class="btn line" href="#trabajos">Ver ejemplos</a></div>
     </div>
   </section>
 
   <!-- Lo que hago -->
   <section class="sec wrap" id="hago" aria-labelledby="t-hago">
-    <div class="sec-head fx-in"><h2 id="t-hago">Lo que hago</h2><p>Cuatro partes de un mismo trabajo: que tu empresa se vea bien afuera y funcione bien adentro.</p></div>
+    <div class="sec-head fx-in"><h2 id="t-hago">Lo que hago</h2><p>Cuatro partes de un mismo trabajo: que tu negocio se vea bien afuera y funcione bien adentro.</p></div>
     <div class="fx-stack">
       <article class="s-card r"><span class="n" aria-hidden="true">01</span><h3>Que te encuentren</h3><p>Páginas web claras, rápidas y a tu gusto, con la identidad de tu negocio. Preparadas para aparecer en Google y conectadas con lo que necesites: WhatsApp, Maps, turnos o pagos.</p></article>
       <article class="s-card k"><span class="n" aria-hidden="true">02</span><h3>Entender cómo trabajás</h3><p>Miro tus procesos de cerca: qué se repite, dónde se traba y qué se puede mejorar.</p></article>
       <article class="s-card"><span class="n" aria-hidden="true">03</span><h3>Ordenar el día a día</h3><p>Sistemas internos a medida para que el trabajo salga más ágil y tengas la información a mano.</p></article>
-      <article class="s-card o"><span class="n" aria-hidden="true">04</span><span class="tag">Próximamente</span><h3>Automatizar lo repetitivo</h3><p>Asistentes con IA que responden en WhatsApp y tareas que se hacen solas, para que tu equipo se ocupe de lo importante.</p></article>
+      <article class="s-card o" id="automatizar"><span class="n" aria-hidden="true">04</span><h3>Automatizar lo repetitivo</h3><p>Asistentes que contestan solos en WhatsApp: precios, horarios y turnos, y te avisan cuando hace falta una persona. Así tu equipo se ocupa de lo importante.</p><a class="btn probar" href="proyectos/asistente/">Probá uno →</a></article>
     </div>
   </section>
 
   <!-- Trabajos -->
   <section class="sec wrap" id="trabajos" aria-labelledby="t-trabajos">
-    <div class="sec-head fx-in"><h2 id="t-trabajos">Trabajos</h2><p>Proyectos de práctica, para que veas cómo trabajo. Tocá uno para verlo completo.</p></div>
-    <div class="tiles">
-      <a class="tile fx-in" href="proyectos/turnos/"><figure><img src="img/turnos.jpg" alt="Captura de la web de práctica de Veterinaria Mandarina, con la agenda de turnos online" width="800" height="1000" loading="lazy"></figure><div class="cap"><b>Veterinaria Mandarina</b><span>Veterinaria con turnos online. Proyecto de práctica.</span></div></a>
-      <a class="tile fx-in" style="--d:.1s" href="proyectos/enfermeria/"><figure><img src="img/enfermeria.jpg" alt="Captura de la web de práctica de Cuidar en Casa, enfermería a domicilio" width="800" height="1000" loading="lazy"></figure><div class="cap"><b>Cuidar en Casa</b><span>Enfermería a domicilio. Proyecto de práctica.</span></div></a>
-      <a class="tile fx-in" href="proyectos/barberia/"><figure><img src="img/barberia.jpg" alt="Captura de la web de práctica de Filo Barbería" width="800" height="1000" loading="lazy"></figure><div class="cap"><b>Filo Barbería</b><span>Barbería. Proyecto de práctica.</span></div></a>
-      <a class="tile next fx-in" style="--d:.1s" href="#contacto"><b>El próximo puede ser el tuyo.</b><span>Contame tu idea →</span></a>
+    <div class="sec-head fx-in"><h2 id="t-trabajos">Ejemplos</h2><p>Webs de práctica con negocios inventados, una por rubro, para que veas cómo trabajo. Tocá una para verla completa.</p></div>
+    <div class="tiles cerrado" id="ejemplos">
+      <a class="tile fx-in" href="proyectos/turnos/"><figure><img src="img/turnos.jpg" srcset="img/turnos-480.jpg 480w, img/turnos.jpg 800w" sizes="(min-width:900px) 380px, 48vw" alt="Captura de la web de práctica de Veterinaria Mandarina, con la agenda de turnos online" width="800" height="1000" loading="lazy"></figure><div class="cap"><b>Veterinaria Mandarina</b><span>Veterinaria · turnos online</span></div></a>
+      <a class="tile fx-in" href="proyectos/cabanas/"><figure><img src="img/cabanas.jpg" srcset="img/cabanas-480.jpg 480w, img/cabanas.jpg 800w" sizes="(min-width:900px) 380px, 48vw" alt="Captura de la web de práctica de Tabaquillo Azul, cabañas en las sierras" width="800" height="1000" loading="lazy"></figure><div class="cap"><b>Tabaquillo Azul</b><span>Cabañas · consulta de fechas y precios</span></div></a>
+      <a class="tile fx-in" href="proyectos/bodegon/"><figure><img src="img/bodegon.jpg" srcset="img/bodegon-480.jpg 480w, img/bodegon.jpg 800w" sizes="(min-width:900px) 380px, 48vw" alt="Captura de la web de práctica de La Olla Flaca, bodegón" width="800" height="1000" loading="lazy"></figure><div class="cap"><b>La Olla Flaca</b><span>Bodegón · carta, plato del día y reservas</span></div></a>
+      <a class="tile fx-in" href="proyectos/inmobiliaria/"><figure><img src="img/inmobiliaria.jpg" srcset="img/inmobiliaria-480.jpg 480w, img/inmobiliaria.jpg 800w" sizes="(min-width:900px) 380px, 48vw" alt="Captura de la web de práctica de Umbral Propiedades, con buscador de propiedades" width="800" height="1000" loading="lazy"></figure><div class="cap"><b>Umbral Propiedades</b><span>Inmobiliaria · buscador de propiedades</span></div></a>
+      <a class="tile fx-in" href="proyectos/taller/"><figure><img src="img/taller.jpg" srcset="img/taller-480.jpg 480w, img/taller.jpg 800w" sizes="(min-width:900px) 380px, 48vw" alt="Captura de la web de práctica de Taller Hexágono, con turnos por día y hora" width="800" height="1000" loading="lazy"></figure><div class="cap"><b>Taller Hexágono</b><span>Taller mecánico · turnos por día y hora</span></div></a>
+      <a class="tile fx-in" href="proyectos/dietetica/"><figure><img src="img/dietetica.jpg" srcset="img/dietetica-480.jpg 480w, img/dietetica.jpg 800w" sizes="(min-width:900px) 380px, 48vw" alt="Captura de la web de práctica de Semilla Brava, dietética con pedido por WhatsApp" width="800" height="1000" loading="lazy"></figure><div class="cap"><b>Semilla Brava</b><span>Dietética · pedido armado por WhatsApp</span></div></a>
+      <a class="tile fx-in x" href="proyectos/asistente/"><figure><img src="img/asistente.jpg" srcset="img/asistente-480.jpg 480w, img/asistente.jpg 800w" sizes="(min-width:900px) 380px, 48vw" alt="Captura de la demo del asistente de WhatsApp contestando precios y consultas" width="800" height="1000" loading="lazy"></figure><div class="cap"><b>Asistente de WhatsApp</b><span>Probalo vos: contesta solo</span></div></a>
+      <a class="tile fx-in x" href="proyectos/ingles/"><figure><img src="img/ingles.jpg" srcset="img/ingles-480.jpg 480w, img/ingles.jpg 800w" sizes="(min-width:900px) 380px, 48vw" alt="Captura de la web de práctica de Ventanita, academia de inglés" width="800" height="1000" loading="lazy"></figure><div class="cap"><b>Ventanita</b><span>Academia de inglés · test de nivel</span></div></a>
+      <a class="tile fx-in x" href="proyectos/gimnasio/"><figure><img src="img/gimnasio.jpg" srcset="img/gimnasio-480.jpg 480w, img/gimnasio.jpg 800w" sizes="(min-width:900px) 380px, 48vw" alt="Captura de la web de práctica de Fragua, gimnasio" width="800" height="1000" loading="lazy"></figure><div class="cap"><b>Fragua</b><span>Gimnasio · horarios por día</span></div></a>
+      <a class="tile fx-in x" href="proyectos/contable/"><figure><img src="img/contable.jpg" srcset="img/contable-480.jpg 480w, img/contable.jpg 800w" sizes="(min-width:900px) 380px, 48vw" alt="Captura de la web de práctica de Estudio Renglón, estudio contable" width="800" height="1000" loading="lazy"></figure><div class="cap"><b>Estudio Renglón</b><span>Estudio contable · abonos por caso</span></div></a>
+      <a class="tile fx-in x" href="proyectos/enfermeria/"><figure><img src="img/enfermeria.jpg" srcset="img/enfermeria-480.jpg 480w, img/enfermeria.jpg 800w" sizes="(min-width:900px) 380px, 48vw" alt="Captura de la web de práctica de Cuidar en Casa, enfermería a domicilio" width="800" height="1000" loading="lazy"></figure><div class="cap"><b>Cuidar en Casa</b><span>Enfermería a domicilio</span></div></a>
+      <a class="tile fx-in x" href="proyectos/barberia/"><figure><img src="img/barberia.jpg" srcset="img/barberia-480.jpg 480w, img/barberia.jpg 800w" sizes="(min-width:900px) 380px, 48vw" alt="Captura de la web de práctica de Filo Barbería" width="800" height="1000" loading="lazy"></figure><div class="cap"><b>Filo Barbería</b><span>Barbería · servicios y precios</span></div></a>
     </div>
+    <div class="mas"><button class="btn line" type="button" id="ver-mas" aria-controls="ejemplos" aria-expanded="false" hidden>Ver más ejemplos (6)</button></div>
+    <div class="next-wrap"><a class="tile next fx-in" href="#contacto"><b>El próximo puede ser el tuyo.</b><span>Contame tu idea →</span></a></div>
   </section>
 
   <!-- Cómo trabajo -->
   <section class="sec wrap" aria-labelledby="t-como">
     <div class="sec-head fx-in"><h2 id="t-como">Cómo trabajo</h2></div>
     <div class="ways">
-      <div class="way fx-in"><i class="r" aria-hidden="true"></i><h3>Primero escucho</h3><p>Antes de proponer nada, entiendo cómo trabaja tu empresa y qué necesitás de verdad.</p></div>
+      <div class="way fx-in"><i class="r" aria-hidden="true"></i><h3>Primero escucho</h3><p>Entiendo cómo trabaja tu negocio y veo qué necesitás de verdad.</p></div>
       <div class="way fx-in" style="--d:.1s"><i class="k" aria-hidden="true"></i><h3>Cuido cada detalle</h3><p>Que funcione bien y que se vea bien. Las dos cosas, siempre.</p></div>
       <div class="way fx-in" style="--d:.2s"><i class="o" aria-hidden="true"></i><h3>Seguimos en contacto</h3><p>Te muestro avances mientras trabajo y, después de entregar, seguimos mejorando juntos.</p></div>
     </div>
@@ -257,25 +301,71 @@ canvas[data-frames]{display:block;width:100%;height:100%}
       <p class="fin-under" aria-hidden="true">¿Hablamos?</p>
       <div class="fin-over">
         <h2 id="t-contacto">Hablemos.</h2>
-        <p>Contame qué necesita tu empresa y te respondo rápido.</p>
-        <div class="btns">
-          <a class="btn" href="#contacto" data-mail="alejoslekt|gmail.com">Escribime un mail</a>
-          <a class="btn line" href="https://www.instagram.com/alejoslek/" target="_blank" rel="noopener">Instagram</a>
+        <p>Contame qué necesita tu negocio y te respondo rápido.</p>
+        <div class="canales">
+          <a class="canal wa" href="#contacto" data-wa="549|351|3122184" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.7 7.4c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.3.4.5 0 .5-.1 1.1-.5 1.4-.5.4-1.2.7-1.9.6-2.6-.4-5.1-2.9-5.7-5.4-.2-.8.1-1.5.6-2.3z" fill="currentColor"/></svg></i><span><b>WhatsApp</b><span data-wa-texto>Lo más rápido</span></span><span class="fl" aria-hidden="true">→</span></a>
+          <a class="canal" href="#contacto" data-mail="alejoslekt|gmail.com"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg></i><span><b>Mail</b><span data-mail-texto="alejoslekt|gmail.com">Escribime un mail</span></span><span class="fl" aria-hidden="true">→</span></a>
+          <a class="canal" href="https://www.instagram.com/alejoslek/" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></i><span><b>Instagram</b><span>@alejoslek</span></span><span class="fl" aria-hidden="true">→</span></a>
         </div>
-        <small>Córdoba, Argentina. Reuniones presenciales en Córdoba; a distancia, en cualquier lugar.</small>
+        <p class="copiar" hidden>¿No se te abre el mail? <button type="button" id="copiar-mail">Copiar mi mail</button></p>
+        <small>Reuniones presenciales en Córdoba; a distancia, en cualquier lugar.</small>
       </div>
     </div>
   </section>
 </main>
 
+<a class="flota" href="#contacto">Escribime</a>
+
 <footer class="foot wrap"><span>© 2026 Alejo Slek</span><span>Córdoba, Argentina</span></footer>
 
 <script>
-/* El mail se arma recién en el navegador: así los robots que juntan direcciones para mandar spam no lo encuentran en el código. */
+/* El mail y el WhatsApp se arman recién en el navegador: así los robots que juntan datos para mandar spam no los encuentran en el código. */
+document.querySelectorAll('[data-wa]').forEach(a => {
+  const [pais, area, num] = a.dataset.wa.split('|');
+  const texto = 'Hola Alejo! Estuve viendo tu página web y me interesa una para mi negocio. Te cuento: ';
+  a.href = 'https://wa.me/' + pais + area + num + '?text=' + encodeURIComponent(texto);
+  const ver = a.querySelector('[data-wa-texto]');
+  if (ver) ver.textContent = area + ' ' + num.slice(0, 3) + '-' + num.slice(3);
+});
 document.querySelectorAll('[data-mail]').forEach(a => {
   const [u, d] = a.dataset.mail.split('|');
   a.href = 'mailto:' + u + '@' + d + '?subject=' + encodeURIComponent('Consulta desde tu web');
 });
+/* Mail a la vista y botón para copiarlo: por si al tocar "Mail" no se abre nada (pasa en celulares sin app de mail). */
+document.querySelectorAll('[data-mail-texto]').forEach(b => {
+  const [u, d] = b.dataset.mailTexto.split('|');
+  b.textContent = u + '@' + d;
+});
+const copiar = document.getElementById('copiar-mail');
+if (copiar && navigator.clipboard) copiar.closest('.copiar').hidden = false;
+if (copiar) copiar.addEventListener('click', () => {
+  const mail = document.querySelector('[data-mail-texto]').textContent;
+  const listo = () => { copiar.textContent = '¡Copiado!'; setTimeout(() => (copiar.textContent = 'Copiar mi mail'), 2000); };
+  if (navigator.clipboard) navigator.clipboard.writeText(mail).then(listo, () => {});
+});
+
+/* "Ver más ejemplos": sin JavaScript se ven todos; con JavaScript arrancan 6 y el botón muestra el resto (y después pasa a "Ver menos"). */
+const verMas = document.getElementById('ver-mas'), grilla = document.getElementById('ejemplos');
+if (verMas && grilla) {
+  verMas.hidden = false;
+  verMas.addEventListener('click', () => {
+    const abrir = grilla.classList.contains('cerrado');
+    const antes = verMas.getBoundingClientRect().top;
+    grilla.classList.toggle('cerrado', !abrir);
+    verMas.setAttribute('aria-expanded', String(abrir));
+    verMas.textContent = abrir ? 'Ver menos' : 'Ver más ejemplos (6)';
+    if (!abrir) scrollBy({ top: verMas.getBoundingClientRect().top - antes, behavior: 'instant' }); // al cerrar, el botón queda donde estaba
+  });
+} else if (grilla) grilla.classList.remove('cerrado');
+
+/* Botón "Escribime" fijo en el celular: aparece al pasar la portada y se va al llegar a "Hablemos". */
+const flota = document.querySelector('.flota');
+if (flota && 'IntersectionObserver' in window) {
+  let enPortada = true, enContacto = false;
+  const pintar = () => flota.classList.toggle('ver', !enPortada && !enContacto);
+  new IntersectionObserver(es => { enPortada = es[0].isIntersecting; pintar(); }).observe(document.getElementById('portada'));
+  new IntersectionObserver(es => { enContacto = es[0].isIntersecting; pintar(); }).observe(document.querySelector('.finale'));
+}
 </script>
 <script>
 /* Motor de desplazamiento · sin librerías.
